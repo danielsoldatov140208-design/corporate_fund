@@ -65,3 +65,19 @@ class Event(models.Model):
 
     def __str__(self):
         return self.title
+
+class SiteSettings(models.Model):
+    id = models.PositiveIntegerField(primary_key=True, default=1, editable=False)
+    phone = models.CharField(max_length=30)
+    email = models.EmailField()
+    address = models.CharField(max_length=300)
+    working_hours = models.CharField(max_length=200,blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(id=1),
+                name="site_settings_singleton"
+            )
+        ]

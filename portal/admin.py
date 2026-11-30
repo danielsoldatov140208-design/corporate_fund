@@ -1,5 +1,5 @@
 from django.contrib import admin
-from portal.models import News,Document,Partner,Project,Event
+from portal.models import News,Document,Partner,Project,Event,SiteSettings
 
 
 class NewsAdmin(admin.ModelAdmin):
@@ -46,3 +46,10 @@ class EventAdmin(admin.ModelAdmin):
     list_display_links = ("title","created_at","is_published")
 
 admin.site.register(Event,EventAdmin)
+
+
+class SiteSettingsAdmin(admin.ModelAdmin):
+    def has_add_permission(request):
+        if SiteSettings.objects.exists():
+            return False
+        return True
