@@ -10,6 +10,7 @@ PAGES = {
     'forums': 'Форумы и события',
     'partners': 'Сотрудничество',
     'trustees': 'Попечительский совет',
+    'activity': 'Деятельность',
     'documents': 'Документы',
     'news': 'Новости',
     'contact': 'Контакты',
@@ -63,6 +64,10 @@ def partners(request):
 
 def trustees(request):
     return page(request, 'trustees')
+
+
+def activity(request):
+    return page(request, 'activity')
 
 
 def documents(request):
