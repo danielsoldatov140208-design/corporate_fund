@@ -1,6 +1,6 @@
 ﻿from django.shortcuts import get_object_or_404, render
 from django.http import JsonResponse
-from portal.models import News,Document
+from portal.models import News,Document,Partner,Project,Event
 
 PAGES = {
     'about': 'О фонде',
@@ -18,7 +18,8 @@ PAGES = {
 
 def home(request):
     latest_news = News.objects.filter(is_published=True).order_by('-created_at')[:4]
-    return render(request, 'home.html', {'page_slug': 'home', 'latest_news': latest_news})
+    partners_logo = Partner.objects.filter(is_published=True)
+    return render(request, 'home.html', {'page_slug': 'home', 'latest_news': latest_news,'partner_logo':partners_logo})
 
 
 def page(request, slug, extra_context=None):
@@ -42,7 +43,8 @@ def grants(request):
 
 
 def projects(request):
-    return page(request, 'projects')
+    projects = Project.objects.filter(is_published=True)
+    return page(request, 'projects',{"projects":projects})
 
 
 def courses(request):
@@ -50,11 +52,13 @@ def courses(request):
 
 
 def forums(request):
-    return page(request, 'forums')
+    events = Event.objects.filter(is_published=True).order_by("-event_date")
+    return page(request, 'forums',{"events":events})
 
 
-def partners(request,):
-    return page(request, 'partners')
+def partners(request):
+    partners = Partner.objects.filter(is_published=True).order_by("-created_at")
+    return page(request, 'partners',{"partner":partners})
 
 
 def trustees(request):
@@ -82,5 +86,14 @@ def news_detail(request, pk):
 def contact(request):
     return page(request, 'contact')
 
+
 def health(request):
     return JsonResponse({"status":"ok"})
+
+
+def project_detail(request, pk):
+    project = get_object_or_404(Project, pk=pk, is_published=True)
+    return render(request, 'project_detail.html', {
+        'project': project,
+        'page_slug': 'project_detail',
+    })
