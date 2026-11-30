@@ -15,8 +15,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'site.css' %}?v=20">
-        <script defer src="{% static 'site.js' %}?v=20">
+        <link rel="stylesheet" href="{% static 'site.css' %}?v=29">
+        <script defer src="{% static 'site.js' %}?v=29">
         </script>
     </head>
     <body>
@@ -38,30 +38,21 @@
                 <span class="brand-name" data-t="orgShort">КОРПОРАТИВНЫЙ ФОНД РАЗВИТИЯ ОБРАЗОВАТЕЛЬНО-ПРОИЗВОДСТВЕННОГО КЛАСТЕРА ИННОВАЦИОННЫХ ТЕХНОЛОГИЙ</span>
             </a>
             <nav class="nav" id="nav">
-                <a href="{% url 'home' %}" data-t="navHome">Главная</a>
-                <a href="{% url 'about' %}?section=cluster" data-t="navCluster">Всё о кластере</a>
-                <a href="{% url 'about' %}" data-t="nav0">
+                <a href="{% url 'home' %}" data-t="navHome"{% if request.resolver_match.url_name == 'home' %} class="active" aria-current="page"{% endif %}>Главная</a>
+                <a href="{% url 'about' %}?section=cluster" data-t="navCluster"{% if request.resolver_match.url_name == 'about' and request.GET.section == 'cluster' %} class="active" aria-current="page"{% endif %}>Всё о кластере</a>
+                <a href="{% url 'about' %}" data-t="nav0"{% if request.resolver_match.url_name == 'about' and request.GET.section != 'cluster' %} class="active" aria-current="page"{% endif %}>
                     &#1054; &#1092;&#1086;&#1085;&#1076;&#1077;
                 </a>
-                <a href="{% url 'projects' %}" data-t="nav2">
-                    &#1055;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099;
-                </a>
-                <a href="{% url 'news' %}" data-t="navNews">
-                    &#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;
-                </a>
-                <a href="{% url 'courses' %}" data-t="navCourses">
-                    &#1050;&#1091;&#1088;&#1089;&#1099;
-                </a>
-                <a href="{% url 'forums' %}" data-t="nav3">
-                    &#1060;&#1086;&#1088;&#1091;&#1084;&#1099;
-                </a>
-                <a href="{% url 'partners' %}" data-t="nav4">
-                    Сотрудничество
-                </a>
-                <a href="{% url 'trustees' %}" data-t="navTrustees">Попечительский совет</a>
-                <a href="{% url 'documents' %}" data-t="nav5">
+                <a href="{% url 'trustees' %}" data-t="navTrustees"{% if request.resolver_match.url_name == 'trustees' %} class="active" aria-current="page"{% endif %}>Попечительский совет</a>
+                <a href="{% url 'activity' %}" data-t="navActivity"{% if request.resolver_match.url_name == 'activity' %} class="active" aria-current="page"{% endif %}>Деятельность</a>
+                <a href="{% url 'documents' %}" data-t="nav5"{% if request.resolver_match.url_name == 'documents' %} class="active" aria-current="page"{% endif %}>
                     &#1044;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1099;
                 </a>
+                <a href="{% url 'partners' %}" data-t="nav4"{% if request.resolver_match.url_name == 'partners' %} class="active" aria-current="page"{% endif %}>Сотрудничество</a>
+                <a href="{% url 'projects' %}" data-t="nav2"{% if request.resolver_match.url_name == 'projects' %} class="active" aria-current="page"{% endif %}>&#1055;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099;</a>
+                <a href="{% url 'courses' %}" data-t="navCourses"{% if request.resolver_match.url_name == 'courses' %} class="active" aria-current="page"{% endif %}>&#1050;&#1091;&#1088;&#1089;&#1099;</a>
+                <a href="{% url 'forums' %}" data-t="nav3"{% if request.resolver_match.url_name == 'forums' %} class="active" aria-current="page"{% endif %}>&#1060;&#1086;&#1088;&#1091;&#1084;&#1099;</a>
+                <a href="{% url 'news' %}" data-t="navNews"{% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %} class="active" aria-current="page"{% endif %}>&#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;</a>
             </nav>
             <div class="header-actions">
                 <div class="languages">
@@ -141,6 +132,8 @@
                     <a href="{% url 'partners' %}" data-t="nav4">
                         Сотрудничество
                     </a>
+                    <a href="{% url 'trustees' %}" data-t="navTrustees">Попечительский совет</a>
+                    <a href="{% url 'activity' %}" data-t="navActivity">Деятельность</a>
                     <a href="{% url 'documents' %}" data-t="nav5">
                         &#1044;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1099;
                     </a>
@@ -177,7 +170,7 @@
             </div>
             <div class="footer-bottom">
                 <span data-t="rights">
-                    &#169; 2025 &#1050;&#1086;&#1088;&#1087;&#1086;&#1088;&#1072;&#1090;&#1080;&#1074;&#1085;&#1099;&#1081; &#1092;&#1086;&#1085;&#1076; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1103; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1086;&#1075;&#1086; &#1086;&#1073;&#1088;&#1072;&#1079;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;-&#1087;&#1088;&#1086;&#1080;&#1079;&#1074;&#1086;&#1076;&#1089;&#1090;&#1074;&#1077;&#1085;&#1085;&#1086;&#1075;&#1086; &#1082;&#1083;&#1072;&#1089;&#1090;&#1077;&#1088;&#1072;
+                    &#169; 2026 &#1050;&#1086;&#1088;&#1087;&#1086;&#1088;&#1072;&#1090;&#1080;&#1074;&#1085;&#1099;&#1081; &#1092;&#1086;&#1085;&#1076; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1103; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1086;&#1075;&#1086; &#1086;&#1073;&#1088;&#1072;&#1079;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;-&#1087;&#1088;&#1086;&#1080;&#1079;&#1074;&#1086;&#1076;&#1089;&#1090;&#1074;&#1077;&#1085;&#1085;&#1086;&#1075;&#1086; &#1082;&#1083;&#1072;&#1089;&#1090;&#1077;&#1088;&#1072;
                 </span>
                 <span data-t="legal">
                     &#1044;&#1077;&#1084;&#1086;&#1085;&#1089;&#1090;&#1088;&#1072;&#1094;&#1080;&#1086;&#1085;&#1085;&#1099;&#1081; &#1089;&#1072;&#1081;&#1090; &#183; &#1076;&#1072;&#1085;&#1085;&#1099;&#1077; &#1091;&#1090;&#1086;&#1095;&#1085;&#1103;&#1102;&#1090;&#1089;&#1103;
