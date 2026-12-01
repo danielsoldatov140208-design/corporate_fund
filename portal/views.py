@@ -8,6 +8,7 @@ PAGES = {
     'projects': 'Проекты',
     'courses': 'Курсы',
     'forums': 'Форумы и события',
+    'contests': 'Конкурсы',
     'partners': 'Сотрудничество',
     'trustees': 'Попечительский совет',
     'activity': 'Деятельность',
@@ -19,8 +20,12 @@ PAGES = {
 
 def home(request):
     latest_news = News.objects.filter(is_published=True).order_by('-created_at')[:4]
-    partners_logo = Partner.objects.filter(is_published=True)
-    return render(request, 'home.html', {'page_slug': 'home', 'latest_news': latest_news,'partner_logo':partners_logo})
+    partner_logos = Partner.objects.filter(is_published=True).exclude(logo='').order_by('name')
+    return render(request, 'home.html', {
+        'page_slug': 'home',
+        'latest_news': latest_news,
+        'partner_logos': partner_logos,
+    })
 
 
 def page(request, slug, extra_context=None):
@@ -57,9 +62,21 @@ def forums(request):
     return page(request, 'forums',{"events":events})
 
 
+def event_detail(request, pk):
+    event = get_object_or_404(Event, pk=pk, is_published=True)
+    return render(request, 'event_detail.html', {
+        'event': event,
+        'page_slug': 'event-detail',
+    })
+
+
+def contests(request):
+    return page(request, 'contests')
+
+
 def partners(request):
     partners = Partner.objects.filter(is_published=True).order_by("-created_at")
-    return page(request, 'partners',{"partner":partners})
+    return page(request, 'partners', {"partners": partners})
 
 
 def trustees(request):

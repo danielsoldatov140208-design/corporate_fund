@@ -99,9 +99,27 @@
     </section>
     <section class="partner-logo-ribbon" aria-label="Логотипы участников и партнёров кластера">
         <h2 class="partner-logo-heading">Эмблемы партнёров кластера</h2>
-        <div class="partner-logo-track" aria-hidden="true">
-            <span class="logo-mark logo-mark-one">ИТ</span><span class="logo-mark logo-mark-two">К</span><span class="logo-mark logo-mark-three">◈</span><span class="logo-mark logo-mark-four">ТЕХ</span><span class="logo-mark logo-mark-five">✳</span>
-            <span class="logo-mark logo-mark-one">ИТ</span><span class="logo-mark logo-mark-two">К</span><span class="logo-mark logo-mark-three">◈</span><span class="logo-mark logo-mark-four">ТЕХ</span><span class="logo-mark logo-mark-five">✳</span>
+        <div class="partner-logo-track">
+            <div class="partner-logo-group">
+                {% for partner in partner_logos %}
+                    <span class="partner-logo-item">
+                        <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy">
+                        <span>{{ partner.name }}</span>
+                    </span>
+                {% empty %}
+                    <p class="news-empty">Логотипы партнёров пока не добавлены.</p>
+                {% endfor %}
+            </div>
+            {% if partner_logos %}
+                <div class="partner-logo-group" aria-hidden="true">
+                    {% for partner in partner_logos %}
+                        <span class="partner-logo-item">
+                            <img src="{{ partner.logo.url }}" alt="" loading="lazy">
+                            <span>{{ partner.name }}</span>
+                        </span>
+                    {% endfor %}
+                </div>
+            {% endif %}
         </div>
     </section>
 {% endblock %}
