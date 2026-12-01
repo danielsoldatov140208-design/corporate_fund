@@ -81,3 +81,14 @@ class SiteSettings(models.Model):
                 name="site_settings_singleton"
             )
         ]
+
+
+class Trustee(models.Model):
+    name = models.CharField(max_length=100)
+    job_title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to="photos_trustees/")
+    is_published = models.BooleanField(default=False)
+    priority = models.PositiveIntegerField(default=1)
+
+    def __str__(self):
+        return self.name

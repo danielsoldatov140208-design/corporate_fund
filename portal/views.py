@@ -1,6 +1,6 @@
 ﻿from django.shortcuts import get_object_or_404, render
 from django.http import JsonResponse
-from portal.models import News,Document,Partner,Project,Event
+from portal.models import News,Document,Partner,Project,Event,Trustee
 
 PAGES = {
     'about': 'О фонде',
@@ -80,7 +80,8 @@ def partners(request):
 
 
 def trustees(request):
-    return page(request, 'trustees')
+    trustees = Trustee.objects.filter(is_published=True).order_by("priority","id")
+    return page(request, 'trustees', {"trustees":trustees})
 
 
 def activity(request):
