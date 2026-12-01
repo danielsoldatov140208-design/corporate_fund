@@ -49,7 +49,10 @@ admin.site.register(Event,EventAdmin)
 
 
 class SiteSettingsAdmin(admin.ModelAdmin):
-    def has_add_permission(request):
-        if SiteSettings.objects.exists():
-            return False
-        return True
+    def has_add_permission(self, request):
+        return not SiteSettings.objects.exists() and super().has_add_permission(request)
+        
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+admin.site.register(SiteSettings,SiteSettingsAdmin)
