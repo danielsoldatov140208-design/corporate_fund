@@ -8,6 +8,7 @@ PAGES = {
     'projects': 'Проекты',
     'courses': 'Курсы',
     'forums': 'Форумы и события',
+    'contests': 'Конкурсы',
     'partners': 'Сотрудничество',
     'trustees': 'Попечительский совет',
     'activity': 'Деятельность',
@@ -52,6 +53,10 @@ def courses(request):
 
 def forums(request):
     return page(request, 'forums')
+
+
+def contests(request):
+    return page(request, 'contests')
 
 
 def partners(request,):

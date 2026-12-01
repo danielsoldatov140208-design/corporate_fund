@@ -52,6 +52,7 @@
                 <a href="{% url 'projects' %}" data-t="nav2"{% if request.resolver_match.url_name == 'projects' %} class="active" aria-current="page"{% endif %}>&#1055;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099;</a>
                 <a href="{% url 'courses' %}" data-t="navCourses"{% if request.resolver_match.url_name == 'courses' %} class="active" aria-current="page"{% endif %}>&#1050;&#1091;&#1088;&#1089;&#1099;</a>
                 <a href="{% url 'forums' %}" data-t="nav3"{% if request.resolver_match.url_name == 'forums' %} class="active" aria-current="page"{% endif %}>&#1060;&#1086;&#1088;&#1091;&#1084;&#1099;</a>
+                <a href="{% url 'contests' %}"{% if request.resolver_match.url_name == 'contests' %} class="active" aria-current="page"{% endif %}>Конкурсы</a>
                 <a href="{% url 'news' %}" data-t="navNews"{% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %} class="active" aria-current="page"{% endif %}>&#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;</a>
             </nav>
             <div class="header-actions">
@@ -137,6 +138,7 @@
                     <a href="{% url 'documents' %}" data-t="nav5">
                         &#1044;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1099;
                     </a>
+                    <a href="{% url 'contests' %}">Конкурсы</a>
                     <a href="{% url 'news' %}" data-t="navNews">
                         &#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;
                     </a>
