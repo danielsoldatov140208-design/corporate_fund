@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ project.title }}{% endblock %}
+{% block content %}
+    <section class="news-detail section-wrap">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+            <a href="{% url 'home' %}">Главная</a>
+            <span>/</span>
+            <a href="{% url 'projects' %}">Проекты</a>
+            <span>/</span>
+            <span>{{ project.title }}</span>
+        </nav>
+        <article class="news-detail-article">
+            {% if project.image %}
+                <img class="news-detail-image" src="{{ project.image.url }}" alt="">
+            {% endif %}
+            <time datetime="{{ project.created_at|date:'c' }}">{{ project.created_at|date:'d.m.Y' }}</time>
+            <h1>{{ project.title }}</h1>
+            <p><strong>Статус:</strong> {{ project.get_status_display }}</p>
+            <div class="news-detail-content">{{ project.content|linebreaks }}</div>
+            <a class="under-link" href="{% url 'projects' %}">Вернуться к проектам</a>
+        </article>
+    </section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }}{% endblock %}
+{% block content %}
+    <section class="news-detail section-wrap">
+        <nav class="breadcrumbs" aria-label="Навигационная цепочка">
+            <a href="{% url 'home' %}">Главная</a>
+            <span>/</span>
+            <a href="{% url 'forums' %}">Форумы и события</a>
+            <span>/</span>
+            <span>{{ event.title }}</span>
+        </nav>
+        <article class="news-detail-article">
+            {% if event.image %}
+                <img class="news-detail-image" src="{{ event.image.url }}" alt="">
+            {% endif %}
+            <time datetime="{{ event.event_date|date:'Y-m-d' }}">{{ event.event_date|date:'d.m.Y' }}</time>
+            <h1>{{ event.title }}</h1>
+            <p><strong>Место проведения:</strong> {{ event.location }}</p>
+            <div class="news-detail-content">{{ event.content|linebreaks }}</div>
+            <a class="under-link" href="{% url 'forums' %}">Вернуться к форумам и событиям</a>
+        </article>
+    </section>
+{% endblock %}

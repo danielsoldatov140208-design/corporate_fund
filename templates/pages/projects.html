@@ -1,52 +1,24 @@
-            <div class="project-page-heading">
-                <div>
-                    <span class="section-kicker" data-t="projectsEyebrow">
-                        ПОРТФЕЛЬ ИНИЦИАТИВ
-                    </span>
-                    <h2 data-t="projectsStatement">
-                        Проекты с долгосрочной пользой для региона.
-                    </h2>
-                </div>
-                <p data-t="projectsBody">
-                    Здесь представлены демонстрационные концепции. Сведения о сроках, результатах и финансировании добавляются после подтверждения.
-                </p>
+<div class="news-page-intro">
+    <span class="section-kicker">ПОРТФЕЛЬ ИНИЦИАТИВ</span>
+    <h2>Проекты фонда</h2>
+    <p>Проекты и инициативы, опубликованные фондом.</p>
+</div>
+<div class="editorial-list">
+    {% for project in projects %}
+        <a class="editorial-item editorial-item-link" href="{% url 'project' project.pk %}">
+            {% if project.image %}
+                <img class="editorial-photo editorial-photo-image" src="{{ project.image.url }}" alt="">
+            {% else %}
+                <span class="editorial-photo editorial-project" aria-hidden="true"></span>
+            {% endif %}
+            <div class="editorial-copy">
+                <time datetime="{{ project.created_at|date:'c' }}">{{ project.created_at|date:'d.m.Y' }}</time>
+                <h3>{{ project.title }}</h3>
+                <p>{{ project.short_description }}</p>
+                <span>{{ project.get_status_display }}</span>
             </div>
-            <article class="showcase-project">
-                <div class="showcase-photo">
-                </div>
-                <div class="showcase-copy">
-                    <span class="demo-chip" data-t="demoLabel">
-                        ДЕМО-КОНЦЕПЦИЯ
-                    </span>
-                    <h3 data-t="projectsCard2">
-                        Образовательно-производственный кластер
-                    </h3>
-                    <p data-t="projectsText2">
-                        Концепция сотрудничества учебных заведений и производства: больше практики, актуальных навыков и возможностей для студентов.
-                    </p>
-                    <a class="under-link" href="{% url 'contact' %}">
-                        <span data-t="projectSuggest">
-                            Предложить сотрудничество
-                        </span>
-                        
-                    </a>
-                </div>
-            </article>
-            <div class="project-teasers">
-                <article>
-                    <h3 data-t="projectsCard1">
-                        Образовательная среда
-                    </h3>
-                    <p data-t="projectsText1">
-                        Пространства, где теория связана с практикой и современным оборудованием.
-                    </p>
-                </article>
-                <article>
-                    <h3 data-t="projectsCard3">
-                        Предложить идею
-                    </h3>
-                    <p data-t="projectsText3">
-                        Расскажите о инициативе, которая может помочь студентам и региону.
-                    </p>
-                </article>
-            </div>
+        </a>
+    {% empty %}
+        <p class="news-empty">Опубликованных проектов пока нет.</p>
+    {% endfor %}
+</div>
