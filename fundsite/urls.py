@@ -22,7 +22,8 @@ urlpatterns = [
     path('news/', views.news, name='news'),
     path('news/<int:pk>/', views.news_detail, name='news_detail'),
     path('contact/', views.contact, name='contact'),
-    path('health/', views.health, name='health')
+    path('health/', views.health, name='health'),
+    path('project/<int:pk>/', views.project_detail, name='project')
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

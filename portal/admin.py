@@ -1,5 +1,6 @@
 from django.contrib import admin
-from portal.models import News,Document
+from portal.models import News,Document,Partner,Project,Event,SiteSettings
+
 
 class NewsAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published")
@@ -10,11 +11,45 @@ class NewsAdmin(admin.ModelAdmin):
 
 admin.site.register(News,NewsAdmin)
 
+
 class DocumentAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published")
     search_fields = ("title","description")
     list_filter = ("is_published","created_at")
     list_display_links = ("title","created_at","is_published")
 
-
 admin.site.register(Document,DocumentAdmin)
+
+
+class PartnerAdmin(admin.ModelAdmin):
+    list_display = ("id","name","created_at","is_published")
+    search_fields = ("name","description")
+    list_filter = ("is_published","created_at")
+    list_display_links = ("name","created_at","is_published")
+    
+admin.site.register(Partner,PartnerAdmin)
+
+
+class ProjectAdmin(admin.ModelAdmin):
+    list_display = ("id","title","created_at","is_published","status")
+    search_fields = ("title","short_description")
+    list_filter = ("is_published","created_at","status")
+    list_display_links = ("title","created_at","is_published")
+
+admin.site.register(Project,ProjectAdmin)
+
+
+class EventAdmin(admin.ModelAdmin):
+    list_display = ("id","title","created_at","is_published","location","event_date")
+    search_fields = ("title","content","location")
+    list_filter = ("is_published","created_at","event_date")
+    list_display_links = ("title","created_at","is_published")
+
+admin.site.register(Event,EventAdmin)
+
+
+class SiteSettingsAdmin(admin.ModelAdmin):
+    def has_add_permission(request):
+        if SiteSettings.objects.exists():
+            return False
+        return True

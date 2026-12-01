@@ -22,3 +22,62 @@ class Document(models.Model):
     
     def __str__(self):
         return self.title
+
+
+class Partner(models.Model):
+    name = models.CharField(max_length=200)
+    logo = models.ImageField(upload_to="partners/")
+    description = models.TextField()
+    website = models.URLField(blank=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_published = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.name
+
+
+class Project(models.Model):
+    title = models.CharField(max_length=200)
+    short_description  = models.CharField(max_length=300)
+    content = models.TextField()
+    image = models.ImageField(upload_to="projects/")
+    created_at = models.DateTimeField(auto_now_add=True)
+    status = models.CharField(max_length=20,choices=[
+        ("planned","Запланирован"),
+        ("in_progress","В процессе",),
+        ("completed","Завершён")],
+        default="planned")
+    is_published = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title
+
+
+class Event(models.Model):
+    title = models.CharField(max_length=200)
+    short_description  = models.CharField(max_length=300)
+    content = models.TextField()
+    image = models.ImageField(upload_to="events/")
+    location = models.CharField(max_length=200)
+    event_date = models.DateField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    is_published = models.BooleanField(default=False)
+
+    def __str__(self):
+        return self.title
+
+class SiteSettings(models.Model):
+    id = models.PositiveIntegerField(primary_key=True, default=1, editable=False)
+    phone = models.CharField(max_length=30)
+    email = models.EmailField()
+    address = models.CharField(max_length=300)
+    working_hours = models.CharField(max_length=200,blank=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        constraints = [
+            models.CheckConstraint(
+                condition=models.Q(id=1),
+                name="site_settings_singleton"
+            )
+        ]
