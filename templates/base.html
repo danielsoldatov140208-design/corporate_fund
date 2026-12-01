@@ -15,7 +15,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'site.css' %}?v=33">
+        <link rel="stylesheet" href="{% static 'site.css' %}?v=35">
         <script defer src="{% static 'site.js' %}?v=30">
         </script>
     </head>
@@ -149,22 +149,23 @@
                     </span>
                     <p>
                         &#8982;
-                        <span data-t="address">
-                            &#1056;&#1077;&#1089;&#1087;&#1091;&#1073;&#1083;&#1080;&#1082;&#1072; &#1050;&#1072;&#1079;&#1072;&#1093;&#1089;&#1090;&#1072;&#1085; &#183; &#1072;&#1076;&#1088;&#1077;&#1089; &#1091;&#1090;&#1086;&#1095;&#1085;&#1103;&#1077;&#1090;&#1089;&#1103;
+                        <span{% if not site_settings.address %} data-t="address"{% endif %}>
+                            {{ site_settings.address|default:"Республика Казахстан · адрес уточняется" }}
                         </span>
                     </p>
                     <p>
                         &#9993;
-                        <span data-t="email">
-                            &#1069;&#1083;&#1077;&#1082;&#1090;&#1088;&#1086;&#1085;&#1085;&#1072;&#1103; &#1087;&#1086;&#1095;&#1090;&#1072; &#1091;&#1090;&#1086;&#1095;&#1085;&#1103;&#1077;&#1090;&#1089;&#1103;
+                        <span{% if not site_settings.email %} data-t="email"{% endif %}>
+                            {% if site_settings.email %}<a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>{% else %}Электронная почта уточняется{% endif %}
                         </span>
                     </p>
                     <p>
                         &#9742;
-                        <span data-t="phone">
-                            &#1058;&#1077;&#1083;&#1077;&#1092;&#1086;&#1085; &#1091;&#1090;&#1086;&#1095;&#1085;&#1103;&#1077;&#1090;&#1089;&#1103;
+                        <span{% if not site_settings.phone %} data-t="phone"{% endif %}>
+                            {% if site_settings.phone %}<a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a>{% else %}Телефон уточняется{% endif %}
                         </span>
                     </p>
+                    {% if site_settings.working_hours %}<p>{{ site_settings.working_hours }}</p>{% endif %}
                 </div>
                 <div class="footer-stamp" data-t="org">
                     &#1050;&#1054;&#1056;&#1055;&#1054;&#1056;&#1040;&#1058;&#1048;&#1042;&#1053;&#1067;&#1049; &#1060;&#1054;&#1053;&#1044; &#1056;&#1040;&#1047;&#1042;&#1048;&#1058;&#1048;&#1071; &#1056;&#1045;&#1043;&#1048;&#1054;&#1053;&#1040;&#1051;&#1068;&#1053;&#1054;&#1043;&#1054; &#1054;&#1041;&#1056;&#1040;&#1047;&#1054;&#1042;&#1040;&#1058;&#1045;&#1051;&#1068;&#1053;&#1054;-&#1055;&#1056;&#1054;&#1048;&#1047;&#1042;&#1054;&#1044;&#1057;&#1058;&#1042;&#1045;&#1053;&#1053;&#1054;&#1043;&#1054; &#1050;&#1051;&#1040;&#1057;&#1058;&#1045;&#1056;&#1040;

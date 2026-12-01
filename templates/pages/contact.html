@@ -2,14 +2,6 @@
                 <div class="contact-visual">
                     <div class="contact-photo">
                     </div>
-                    <div class="contact-visual-caption">
-                        <span>
-                            LET’S BUILD WHAT’S NEXT
-                        </span>
-                        <span>
-                            REGION / 2026
-                        </span>
-                    </div>
                 </div>
                 <div class="contact-content">
                     <span class="section-kicker" data-t="contactEyebrow">
@@ -18,9 +10,19 @@
                     <h2 data-t="contactStatement">
                         Один разговор может стать началом общего дела.
                     </h2>
-                    <p data-t="contactBody">
-                        Контактные данные уточняются. Мы добавим официальные каналы связи перед публикацией.
-                    </p>
+                    {% if not has_contact_details %}
+                        <p data-t="contactBody">
+                            Контактные данные уточняются. Мы добавим официальные каналы связи перед публикацией.
+                        </p>
+                    {% endif %}
+                    {% if has_contact_details %}
+                        <div class="contact-details">
+                            {% if site_settings.address %}<p><strong>Адрес:</strong> {{ site_settings.address }}</p>{% endif %}
+                            {% if site_settings.email %}<p><strong>Электронная почта:</strong> <a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a></p>{% endif %}
+                            {% if site_settings.phone %}<p><strong>Телефон:</strong> <a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a></p>{% endif %}
+                            {% if site_settings.working_hours %}<p><strong>Часы работы:</strong> {{ site_settings.working_hours }}</p>{% endif %}
+                        </div>
+                    {% endif %}
                     <div class="contact-topics">
                         <div>
                             <b data-t="contactCard1">
