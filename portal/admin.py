@@ -1,5 +1,5 @@
 from django.contrib import admin
-from portal.models import News,Document,Partner,Project,Event,SiteSettings
+from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee
 
 
 class NewsAdmin(admin.ModelAdmin):
@@ -56,3 +56,12 @@ class SiteSettingsAdmin(admin.ModelAdmin):
         return False
 
 admin.site.register(SiteSettings,SiteSettingsAdmin)
+
+
+class TrusteeAdmin(admin.ModelAdmin):
+    list_display = ("name","job_title","priority","is_published")
+    search_fields = ("name","job_title")
+    list_filter = ("priority","is_published")
+    list_display_links = ("name","job_title","priority","is_published")
+
+admin.site.register(Trustee,TrusteeAdmin)
