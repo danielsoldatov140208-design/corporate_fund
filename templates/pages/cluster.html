@@ -1,21 +1,112 @@
-<div class="cluster-page-content">
-    <div class="news-page-intro">
-        <span class="section-kicker" data-t="clusterLabel">КЛАСТЕР ИННОВАЦИОННЫХ ТЕХНОЛОГИЙ</span>
-        <h2 data-t="clusterStatement">Образование, наука и производство — вместе</h2>
-        <p data-t="clusterText">Кластер объединяет образовательные организации, бизнес и производство. Вместе они развивают инфраструктуру, готовят востребованных специалистов и создают возможности для региона.</p>
-    </div>
-    <div class="cluster-priorities">
+{% load static %}
+<div class="cluster-page-content cluster-overview">
+    <section class="cluster-intro-panel">
+        <span class="section-kicker">ПАСПОРТ КЛАСТЕРА</span>
+        <h2>Digital Life Aktobe</h2>
+        <p class="cluster-intro-lead">Региональный образовательно-производственный кластер инноваций и трансфера технологий</p>
+        <div class="cluster-facts">
+            <p><strong>Регион:</strong> Актюбинская область, город Актобе</p>
+            <p><strong>Учредитель:</strong> Европейский высший колледж цифровых технологий и предпринимательства</p>
+            <p><strong>Основание:</strong> приказ руководителя управления образования Актюбинской области № 475 от 30 октября 2026 года</p>
+        </div>
+    </section>
+
+    <section class="cluster-info-section">
+        <div class="cluster-section-heading">
+            <span class="section-kicker">ЗАДАЧА КЛАСТЕРА</span>
+            <h2>Непрерывная траектория — от школы до производства</h2>
+        </div>
+        <p>Кластер объединяет школы, колледжи, вузы, предприятия и отраслевых партнёров, чтобы связать обучение с реальными задачами экономики. Его цель — готовить специалистов нового поколения через практику на современном оборудовании, цифровые технологии и сотрудничество с работодателями.</p>
+        <p>В концепции особое внимание уделено профориентации школьников, развитию навыков в области искусственного интеллекта и кибербезопасности, поддержке студенческих стартапов и повышению квалификации педагогов и сотрудников предприятий.</p>
+    </section>
+
+    <section class="cluster-info-section">
+        <div class="cluster-section-heading">
+            <span class="section-kicker">ПЯТЬ ТЕХНОЛОГИЧЕСКИХ ПЛАТФОРМ</span>
+            <h2>Направления работы</h2>
+        </div>
+        <div class="cluster-platform-grid">
+            <article class="cluster-platform-card">
+                <span class="cluster-platform-number">01</span>
+                <h3>Сельское хозяйство и окружающая среда</h3>
+                <p>Точное земледелие, мониторинг полей с помощью дронов, ГИС-аналитика, умное управление ресурсами и цифровой контроль воздуха, почвы и воды.</p>
+            </article>
+            <article class="cluster-platform-card">
+                <span class="cluster-platform-number">02</span>
+                <h3>Бизнес, управление и право</h3>
+                <p>Технологическое предпринимательство и стартапы, цифровизация малого и среднего бизнеса, защита данных и интеллектуальной собственности, патентование и кибербезопасность.</p>
+            </article>
+            <article class="cluster-platform-card">
+                <span class="cluster-platform-number">03</span>
+                <h3>Здравоохранение и социальное обеспечение</h3>
+                <p>Телемедицина и мобильная диагностика для отдалённых населённых пунктов, цифровые медицинские системы, ассистивные технологии и сервисы поддержки населения.</p>
+            </article>
+            <article class="cluster-platform-card">
+                <span class="cluster-platform-number">04</span>
+                <h3>Сфера обслуживания</h3>
+                <p>Цифровые решения для питания и гостеприимства, 3D-проектирование одежды, технологии индустрии красоты, ремонт техники с AR-инструкциями и цифровые сервисы.</p>
+            </article>
+            <article class="cluster-platform-card">
+                <span class="cluster-platform-number">05</span>
+                <h3>Образование</h3>
+                <p>Профориентация и STEM/STEAM для школьников, практическая подготовка в колледжах, VR/AR-обучение, цифровая образовательная среда, стажировки и академическая мобильность.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="cluster-info-section cluster-action-section">
+        <div class="cluster-section-heading">
+            <span class="section-kicker">ПЛАН МЕРОПРИЯТИЙ</span>
+            <h2>Как направления будут развиваться</h2>
+        </div>
+        <div class="cluster-action-list">
+            <article><h3>Для школьников</h3><p>Хакатон и олимпиада Aktobe Digital Junior, уроки об ИИ и профессиях Индустрии 4.0, цифровые кружки, дни открытых дверей и целевые гранты для победителей.</p></article>
+            <article><h3>Для студентов и колледжей</h3><p>Общие учебные модули по ИИ, анализу данных и кибербезопасности, стартап-инкубатор, практические занятия в лабораториях, WorldSkills и формат «Стартап как диплом».</p></article>
+            <article><h3>С вузами и исследовательскими центрами</h3><p>Интегрированные учебные планы, сертификационные курсы с зачётом кредитов ECTS, программы двойных дипломов, академическая мобильность и прикладные исследования.</p></article>
+            <article><h3>С предприятиями и бизнесом</h3><p>Обучение сотрудников цифровым инструментам, сбор технологических задач МСБ, коммерческие R&amp;D-заказы, стажировки и совместные проекты.</p></article>
+        </div>
+        <p class="cluster-event-note">В числе общих инициатив — международный форум «AKTOBE DIGITAL LIFE: ИИ и инновации», открытый банк цифровых образовательных ресурсов и ежегодная оценка результатов Координационным советом.</p>
+    </section>
+
+    <section class="cluster-info-section">
+        <div class="cluster-section-heading">
+            <span class="section-kicker">ЦЕЛИ И ЭТАПЫ</span>
+            <h2>Планируемые результаты</h2>
+        </div>
+        <div class="cluster-roadmap">
+            <article><span>1–6 месяцев</span><h3>Запуск</h3><p>Регистрация кластера, запуск проектного офиса и подготовка первых 2–3 грантовых заявок.</p></article>
+            <article><span>6–18 месяцев</span><h3>Оснащение</h3><p>Закупка и ввод в работу оборудования для профильных лабораторий за счёт грантов.</p></article>
+            <article><span>18–36 месяцев</span><h3>Масштабирование</h3><p>Выход лабораторий на коммерческие заказы, устойчивое привлечение грантов и достижение целевого показателя трудоустройства выпускников.</p></article>
+            <article><span>5 лет · 2026–2031</span><h3>Региональный центр</h3><p>Развитие кластера как инновационной площадки Западного Казахстана и оснащение пяти профильных лабораторий.</p></article>
+            <article><span>10 лет · 2031–2036</span><h3>Международный хаб</h3><p>Выход Digital Life Aktobe на международный уровень и распространение опыта на другие регионы Казахстана.</p></article>
+        </div>
+        <p class="cluster-kpi-note">Это целевые этапы и показатели, указанные в паспорте кластера; они описывают план развития.</p>
+    </section>
+
+    <section class="cluster-info-section cluster-management">
         <article>
-            <h3 data-t="clusterTask1">Современное образование</h3>
-            <p data-t="clusterTaskText1">Связь обучения с практическими задачами и потребностями работодателей.</p>
+            <span class="section-kicker">УПРАВЛЕНИЕ</span>
+            <h2>Координационный совет</h2>
+            <p>Стратегические направления координирует совет с участием представителей образования и науки, предприятий, местных исполнительных органов и отраслевых экспертов. Он рассматривает совместные проекты, грантовые приоритеты и результаты работы кластера.</p>
         </article>
         <article>
-            <h3 data-t="clusterTask2">Развитие инфраструктуры</h3>
-            <p data-t="clusterTaskText2">Среда для обучения, исследований и внедрения новых технологий.</p>
+            <span class="section-kicker">ФИНАНСИРОВАНИЕ</span>
+            <h2>Несколько источников поддержки</h2>
+            <p>Концепция предусматривает гранты государственных и международных организаций, средства фонда развития кластера, взносы и инвестиции партнёров, платное обучение и услуги лабораторий, коммерческие R&amp;D-проекты и предоставление оборудования в аренду.</p>
         </article>
-        <article>
-            <h3 data-t="clusterTask3">Партнёрские проекты</h3>
-            <p data-t="clusterTaskText3">Совместные инициативы образовательных организаций и предприятий.</p>
-        </article>
-    </div>
+    </section>
+
+    <section class="cluster-info-section cluster-gallery-section">
+        <div class="cluster-section-heading">
+            <span class="section-kicker">ФОТОГАЛЕРЕЯ</span>
+            <h2>Международный форум Aktobe Digital Life 2026</h2>
+        </div>
+        <div class="cluster-photo-grid">
+            <figure><img src="{% static 'images/cluster/forum-overview.jpeg' %}" alt="Зал международного форума Aktobe Digital Life 2026" loading="lazy"><figcaption>Международный форум в Актобе</figcaption></figure>
+            <figure><img src="{% static 'images/cluster/forum-session.jpeg' %}" alt="Выступление участников на форуме" loading="lazy"><figcaption>Обсуждение цифрового образования</figcaption></figure>
+            <figure><img src="{% static 'images/cluster/forum-speakers.jpeg' %}" alt="Спикеры форума выступают перед аудиторией" loading="lazy"><figcaption>Выступления и обмен опытом</figcaption></figure>
+            <figure><img src="{% static 'images/cluster/forum-audience.jpeg' %}" alt="Участники слушают выступление на форуме" loading="lazy"><figcaption>Участники форума</figcaption></figure>
+            <figure><img src="{% static 'images/cluster/forum-guests.jpeg' %}" alt="Гости международного форума" loading="lazy"><figcaption>Гости и партнёры</figcaption></figure>
+        </div>
+    </section>
 </div>
