@@ -1436,36 +1436,6 @@ function applyLanguage(language) {
 
 
 
-function applyTheme(theme) {
-
-    const selectedTheme = theme === 'dark' ? 'dark' : 'light';
-
-    document.documentElement.dataset.theme = selectedTheme;
-
-    savePreference('site-theme', selectedTheme);
-
-    const themeColor = selectedTheme === 'dark' ? '#201e21' : '#f7f6f5';
-
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-    if (themeMeta) themeMeta.setAttribute('content', themeColor);
-
-    const button = document.getElementById('theme-toggle');
-
-    if (button) {
-
-        button.setAttribute('aria-pressed', selectedTheme === 'dark' ? 'true' : 'false');
-
-        button.setAttribute('aria-label', selectedTheme === 'dark' ? 'Включить светлую тему' :
-
-            'Включить тёмную тему');
-
-    }
-
-}
-
-
-
 function startGallery() {
 
     const slides = Array.from(document.querySelectorAll('.hero-slide'));
@@ -1536,8 +1506,6 @@ function initializePageControls() {
 
     applyLanguage(readPreference('site-language', 'ru'));
 
-    applyTheme(readPreference('site-theme', 'light'));
-
     startGallery();
 
     document.addEventListener('click',
@@ -1549,20 +1517,6 @@ function initializePageControls() {
             if (languageButton) {
 
                 applyLanguage(languageButton.dataset.lang);
-
-                return;
-
-            }
-
-            const themeButton = event.target.closest('#theme-toggle');
-
-            if (themeButton) {
-
-                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' :
-
-                    'dark';
-
-                applyTheme(nextTheme);
 
                 return;
 
