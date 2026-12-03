@@ -1362,6 +1362,11 @@ footer {
 
 body {
     background: var(--paper);
+    background-image: url('/static/images/topographic-cyan.svg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-attachment: scroll;
     color: var(--ink);
     transition: background .25s,
         color .25s
@@ -3458,3 +3463,50 @@ footer {
 .cluster-photo-grid figcaption{padding:12px 15px;color:var(--muted);font-size:12px}
 .page-cluster .page-hero-art{background-image:linear-gradient(90deg,rgba(41,35,38,.74),rgba(41,35,38,.12)),url('/static/images/cluster/forum-overview.jpeg')}
 @media(max-width:760px){.cluster-photo-grid{grid-template-columns:1fr 1fr}.cluster-photo-grid figure,.cluster-photo-grid figure:nth-child(4),.cluster-photo-grid figure:nth-child(5){grid-column:auto}.cluster-photo-grid img{height:150px}}
+
+.header {
+    background-color: var(--paper);
+    background-image: none;
+    border-bottom-color: var(--line);
+    isolation: isolate;
+}
+
+.header::before {
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    background: url('/static/images/topographic-white.svg') center / cover no-repeat;
+    filter: drop-shadow(0 0 1px rgba(66, 129, 173, .85));
+    opacity: .6;
+    content: "";
+    pointer-events: none;
+}
+
+.header > .brand,
+.header > .nav,
+.header > .header-actions {
+    z-index: 1;
+}
+
+@media (max-width: 1400px) {
+    .header .nav::before {
+        position: absolute;
+        z-index: 0;
+        inset: 0;
+        background: url('/static/images/topographic-white.svg') center / cover no-repeat;
+        filter: drop-shadow(0 0 1px rgba(66, 129, 173, .85));
+        opacity: .6;
+        content: "";
+        pointer-events: none;
+    }
+
+    .header .nav a {
+        z-index: 1;
+    }
+}
+
+footer {
+    background-image: url('/static/images/topographic-white.svg');
+    background-position: center;
+    background-size: cover;
+}
