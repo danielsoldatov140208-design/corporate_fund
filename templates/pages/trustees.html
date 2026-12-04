@@ -1,5 +1,22 @@
-            <div class="news-page-intro">
-                <span class="section-kicker">УПРАВЛЕНИЕ ФОНДОМ</span>
-                <h2>Попечительский совет</h2>
-                <p>Информация о составе и деятельности попечительского совета будет опубликована после официального подтверждения.</p>
+<div class="news-page-intro">
+    <span class="section-kicker">УПРАВЛЕНИЕ ФОНДОМ</span>
+    <h2>Попечительский совет</h2>
+    <p>Состав попечительского совета фонда.</p>
+</div>
+<div class="editorial-list trustee-grid">
+    {% for trustee in trustees %}
+        <article class="editorial-item trustee-card">
+            {% if trustee.image %}
+                <img class="editorial-photo editorial-photo-image" src="{{ trustee.image.url }}" alt="{{ trustee.name }}">
+            {% else %}
+                <span class="editorial-photo editorial-project" aria-hidden="true"></span>
+            {% endif %}
+            <div class="editorial-copy">
+                <h3>{{ trustee.name }}</h3>
+                <p>{{ trustee.job_title }}</p>
             </div>
+        </article>
+    {% empty %}
+        <p class="news-empty">Опубликованных членов попечительского совета пока нет.</p>
+    {% endfor %}
+</div>

@@ -101,7 +101,7 @@ const T = {
         homeTitle: 'Твоё образование.<br>Твоя точка старта.',
 
         homeLead: 'Открываем студентам путь к грантам и практике, а партнёрам — возможность вкладываться в будущее региона.',
-        homeSlogan: '\u0420\u0430\u0437\u0432\u0438\u0432\u0430\u0435\u043c \u0440\u0435\u0433\u0438\u043e\u043d \u0447\u0435\u0440\u0435\u0437 \u0437\u043d\u0430\u043d\u0438\u044f, \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0438 \u0438 \u043f\u0430\u0440\u0442\u043d\u0451\u0440\u0441\u0442\u0432\u043e.',
+        homeSlogan: '\u0420\u0430\u0437\u0432\u0438\u0442\u0438\u0435 \u0447\u0435\u0440\u0435\u0437 \u043f\u0435\u0440\u0435\u0434\u043e\u0432\u044b\u0435 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0438 \u043a \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u043c \u043d\u0430\u0432\u044b\u043a\u0430\u043c.',
 
         studentCta: 'Найти грантовую возможность',
 
@@ -1436,36 +1436,6 @@ function applyLanguage(language) {
 
 
 
-function applyTheme(theme) {
-
-    const selectedTheme = theme === 'dark' ? 'dark' : 'light';
-
-    document.documentElement.dataset.theme = selectedTheme;
-
-    savePreference('site-theme', selectedTheme);
-
-    const themeColor = selectedTheme === 'dark' ? '#201e21' : '#f7f6f5';
-
-    const themeMeta = document.querySelector('meta[name="theme-color"]');
-
-    if (themeMeta) themeMeta.setAttribute('content', themeColor);
-
-    const button = document.getElementById('theme-toggle');
-
-    if (button) {
-
-        button.setAttribute('aria-pressed', selectedTheme === 'dark' ? 'true' : 'false');
-
-        button.setAttribute('aria-label', selectedTheme === 'dark' ? 'Включить светлую тему' :
-
-            'Включить тёмную тему');
-
-    }
-
-}
-
-
-
 function startGallery() {
 
     const slides = Array.from(document.querySelectorAll('.hero-slide'));
@@ -1536,8 +1506,6 @@ function initializePageControls() {
 
     applyLanguage(readPreference('site-language', 'ru'));
 
-    applyTheme(readPreference('site-theme', 'light'));
-
     startGallery();
 
     document.addEventListener('click',
@@ -1549,20 +1517,6 @@ function initializePageControls() {
             if (languageButton) {
 
                 applyLanguage(languageButton.dataset.lang);
-
-                return;
-
-            }
-
-            const themeButton = event.target.closest('#theme-toggle');
-
-            if (themeButton) {
-
-                const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' :
-
-                    'dark';
-
-                applyTheme(nextTheme);
 
                 return;
 

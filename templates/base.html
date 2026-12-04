@@ -1,6 +1,6 @@
 ﻿{% load static %}
 <!doctype html>
-<html lang="ru" data-theme="light">
+<html lang="ru">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -15,8 +15,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'site.css' %}?v=35">
-        <script defer src="{% static 'site.js' %}?v=30">
+        <link rel="stylesheet" href="{% static 'site.css' %}?v=54">
+        <script defer src="{% static 'site.js' %}?v=31">
         </script>
     </head>
     <body>
@@ -67,14 +67,6 @@
                         EN
                     </button>
                 </div>
-                <button class="theme-toggle" id="theme-toggle" aria-label="&#1057;&#1084;&#1077;&#1085;&#1080;&#1090;&#1100; &#1090;&#1077;&#1084;&#1091;" aria-pressed="false" title="&#1057;&#1084;&#1077;&#1085;&#1080;&#1090;&#1100; &#1090;&#1077;&#1084;&#1091;">
-                    <span class="theme-icon">
-                        &#9680;
-                    </span>
-                    <span data-t="theme">
-                        &#1058;&#1077;&#1084;&#1072;
-                    </span>
-                </button>
                 <a class="header-contact" href="{% url 'contact' %}">
                     <span data-t="contact">
                         &#1050;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1099;

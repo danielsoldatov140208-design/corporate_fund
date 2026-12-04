@@ -5,11 +5,9 @@
 </div>
 <div class="editorial-list">
     {% for project in projects %}
-        <a class="editorial-item editorial-item-link" href="{% url 'project' project.pk %}">
+        <a class="editorial-item editorial-item-link{% if not project.image %} editorial-item-no-image{% endif %}" href="{% url 'project' project.pk %}">
             {% if project.image %}
                 <img class="editorial-photo editorial-photo-image" src="{{ project.image.url }}" alt="">
-            {% else %}
-                <span class="editorial-photo editorial-project" aria-hidden="true"></span>
             {% endif %}
             <div class="editorial-copy">
                 <time datetime="{{ project.created_at|date:'c' }}">{{ project.created_at|date:'d.m.Y' }}</time>
