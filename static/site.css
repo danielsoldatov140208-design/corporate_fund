@@ -3367,6 +3367,12 @@ footer {
 /* Keep the repeat seam the same width as every other partner-logo gap. */
 .partner-logo-ribbon .partner-logo-track{gap:0}
 @media(max-width:760px){.partner-logo-ribbon .partner-logo-track{gap:0}}
+/* Keep the partner ribbon moving continuously, including on hover and reduced-motion devices. */
+.partner-logo-ribbon .partner-logo-track:hover{animation-play-state:running}
+.partner-logo-ribbon .partner-logo-track{animation-name:logoMarqueeThree}
+@keyframes logoMarqueeThree{to{transform:translateX(-33.333333%)}}
+@media(prefers-reduced-motion:reduce){.partner-logo-ribbon .partner-logo-track{animation:logoMarqueeThree 32s linear infinite}}
+.editorial-item > .editorial-photo-image{object-fit:contain;background:transparent}
 .editorial-item-no-image{grid-template-columns:minmax(0,1fr)}
 
 .cluster-page-content{max-width:1180px;margin-inline:auto}
