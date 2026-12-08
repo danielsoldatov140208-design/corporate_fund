@@ -1,5 +1,5 @@
 from django.contrib import admin
-from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee
+from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile
 
 
 class NewsAdmin(admin.ModelAdmin):
@@ -30,11 +30,16 @@ class PartnerAdmin(admin.ModelAdmin):
 admin.site.register(Partner,PartnerAdmin)
 
 
+class ProjectFileInline(admin.TabularInline):
+    model = ProjectFile
+
+
 class ProjectAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published","status")
     search_fields = ("title","short_description")
     list_filter = ("is_published","created_at","status")
     list_display_links = ("title","created_at","is_published")
+    inlines = [ProjectFileInline]
 
 admin.site.register(Project,ProjectAdmin)
 
@@ -65,3 +70,5 @@ class TrusteeAdmin(admin.ModelAdmin):
     list_display_links = ("name","job_title","priority","is_published")
 
 admin.site.register(Trustee,TrusteeAdmin)
+
+
