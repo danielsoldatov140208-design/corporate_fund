@@ -1,6 +1,9 @@
 from django.contrib import admin
-from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile
+from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile,EventFile,NewsFile
 
+
+class NewsFileInline(admin.TabularInline):
+    model = NewsFile
 
 class NewsAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published")
@@ -8,6 +11,7 @@ class NewsAdmin(admin.ModelAdmin):
     list_filter = ("is_published","created_at")
     ordering = ("is_published",)
     list_display_links = ("title","created_at","is_published")
+    inlines = [NewsFileInline]
 
 admin.site.register(News,NewsAdmin)
 
@@ -44,11 +48,16 @@ class ProjectAdmin(admin.ModelAdmin):
 admin.site.register(Project,ProjectAdmin)
 
 
+class EventFileInline(admin.TabularInline):
+    model = EventFile
+
+
 class EventAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published","location","event_date")
     search_fields = ("title","content","location")
     list_filter = ("is_published","created_at","event_date")
     list_display_links = ("title","created_at","is_published")
+    inlines = [EventFileInline]
 
 admin.site.register(Event,EventAdmin)
 
