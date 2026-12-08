@@ -120,6 +120,14 @@
                         </span>
                     {% endfor %}
                 </div>
+                <div class="partner-logo-group" aria-hidden="true">
+                    {% for partner in partner_logos %}
+                        <span class="partner-logo-item">
+                            <img src="{{ partner.logo.url }}" alt="" loading="lazy">
+                            <span>{{ partner.name }}</span>
+                        </span>
+                    {% endfor %}
+                </div>
             {% endif %}
         </div>
     </section>
