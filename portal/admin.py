@@ -1,5 +1,7 @@
 from django.contrib import admin
 from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile,EventFile,NewsFile
+from django.conf import settings
+from portal.services import generate_pdf_preview,replace_pdf_preview
 
 
 class NewsFileInline(admin.TabularInline):
@@ -21,6 +23,13 @@ class DocumentAdmin(admin.ModelAdmin):
     search_fields = ("title","description")
     list_filter = ("is_published","created_at")
     list_display_links = ("title","created_at","is_published")
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+
+        if obj.file.name.lower().endswith(".pdf") and "file" in form.changed_data:
+            output_dir = settings.PREVIEW_ROOT / str(obj.id)
+            replace_pdf_preview(obj.file.path, output_dir)
 
 admin.site.register(Document,DocumentAdmin)
 
