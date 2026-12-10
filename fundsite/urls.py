@@ -25,7 +25,8 @@ urlpatterns = [
     path('contact/', views.contact, name='contact'),
     path('health/', views.health, name='health'),
     path('project/<int:pk>/', views.project_detail, name='project'),
-    path('set-language/', set_language, name='set_language')
+    path('set-language/', set_language, name='set_language'),
+    path('documents/<int:pk>/preview/<int:page_number>/', views.document_preview, name='document_preview')
 ]
 if settings.DEBUG:
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

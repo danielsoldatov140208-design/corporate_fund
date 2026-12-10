@@ -1,6 +1,9 @@
 ﻿from django.shortcuts import get_object_or_404, render
 from django.http import JsonResponse
 from portal.models import News,Document,Partner,Project,Event,Trustee
+from django.conf import settings
+from django.http import Http404, FileResponse
+from portal import services
 
 PAGES = {
     'about': 'О фонде',
@@ -90,6 +93,9 @@ def activity(request):
 
 def documents(request):
     documents = Document.objects.filter(is_published=True).order_by("-created_at")
+    for doc in documents:
+        folder_path = settings.PREVIEW_ROOT / str(doc.id)
+        doc.page_count = services.count_pages(folder_path)
     return page(request, 'documents',{"documents":documents})
 
 
@@ -120,3 +126,10 @@ def project_detail(request, pk):
         'project': project,
         'page_slug': 'project_detail',
     })
+
+def document_preview(request, pk, page_number):
+    get_object_or_404(Document, pk=pk, is_published=True)
+    path = settings.PREVIEW_ROOT / str(pk) / f"page{page_number}.png"
+    if not path.is_file():
+        raise Http404("Страница не найдена")
+    return FileResponse(open(path, "rb"))

@@ -2,6 +2,7 @@ import pymupdf
 from pathlib import Path
 from django.conf import settings
 import shutil
+import pymupdf
 
 def generate_pdf_preview(pdf_path, output_dir):
     folder = Path(output_dir)
@@ -28,3 +29,12 @@ def replace_pdf_preview(pdf_path, output_dir):
         shutil.rmtree(output_dir)
         
     temp_dir.rename(output_dir)
+
+
+def count_pages(folder_path):
+    count = 0
+    if folder_path.is_dir():
+        for item in folder_path.iterdir():
+            if item.is_file() and item.suffix == ".png":
+                count +=1
+    return count
