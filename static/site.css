@@ -2547,6 +2547,50 @@ footer {
     text-underline-offset: 3px
 }
 
+.document-viewer {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.document-viewer-heading {
+    margin-bottom: 24px;
+}
+
+.document-viewer-heading h1 {
+    margin-bottom: 8px;
+}
+
+.document-viewer-heading p,
+.document-viewer-heading span {
+    color: var(--muted);
+}
+
+.document-pages {
+    display: grid;
+    gap: 24px;
+}
+
+.document-page {
+    margin: 0 auto;
+    width: 100%;
+    text-align: center;
+}
+
+.document-page img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    box-shadow: 0 2px 14px #0002;
+}
+
+.document-page figcaption {
+    padding: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
 .documents-empty {
     padding: 18px 0;
     color: var(--muted);

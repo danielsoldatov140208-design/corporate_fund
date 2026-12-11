@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}{{ document.title }}{% endblock %}
+{% block content %}
+<main class="document-viewer">
+    <header class="document-viewer-heading">
+        <h1>{{ document.title }}</h1>
+        {% if document.description %}<p>{{ document.description }}</p>{% endif %}
+        <span>Страниц: {{ page_count }}</span>
+    </header>
+    <div class="document-pages">
+        {% for number in page_range %}
+            <figure class="document-page">
+                <img src="{% url 'document_preview' document.pk number %}" alt="Страница {{ number }} из {{ page_count }}" loading="lazy">
+                <figcaption>Страница {{ number }} из {{ page_count }}</figcaption>
+            </figure>
+        {% endfor %}
+    </div>
+</main>
+{% endblock %}

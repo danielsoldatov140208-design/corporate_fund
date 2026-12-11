@@ -20,6 +20,7 @@ urlpatterns = [
     path('trustees/', views.trustees, name='trustees'),
     path('activity/', views.activity, name='activity'),
     path('documents/', views.documents, name='documents'),
+    path('documents/<int:pk>/', views.document_view, name='document_view'),
     path('news/', views.news, name='news'),
     path('news/<int:pk>/', views.news_detail, name='news_detail'),
     path('contact/', views.contact, name='contact'),

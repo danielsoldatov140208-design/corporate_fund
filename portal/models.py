@@ -87,7 +87,7 @@ class SiteSettings(models.Model):
 class Trustee(models.Model):
     name = models.CharField(max_length=100)
     job_title = models.CharField(max_length=100)
-    image = models.ImageField(upload_to="photos_trustees/", blank=True)
+    image = models.ImageField(upload_to="photos_trustees/", )
     is_published = models.BooleanField(default=False)
     priority = models.PositiveIntegerField(default=1)
 

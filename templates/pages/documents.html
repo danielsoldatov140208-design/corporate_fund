@@ -7,9 +7,6 @@
                         Прозрачность начинается с доступных данных.
                     </h2>
                 </div>
-                <p data-t="documentsBody">
-                    Здесь собраны опубликованные документы фонда для просмотра и скачивания.
-                </p>
             </div>
             <div class="document-list">
                 {% for document in documents %}
@@ -18,12 +15,9 @@
                             <h3>{{ document.title }}</h3>
                             {% if document.description %}<p>{{ document.description }}</p>{% endif %}
                         </div>
-                        <a class="document-download" href="{{ document.file.url }}" target="_blank" rel="noopener" download>{{ document.file.name|cut:'documents/' }}</a>
+                        <a class="document-download" href="{% url 'document_view' document.pk %}" target="_blank" rel="noopener">Просмотреть документ</a>
                     </div>
                 {% empty %}
                     <p class="documents-empty" data-t="documentsEmpty">Опубликованных документов пока нет.</p>
                 {% endfor %}
-            </div>
-            <div class="document-footnote" data-t="documentsNote">
-                Мы не размещаем вымышленные документы или отчёты. Все опубликованные файлы будут доступны для просмотра и скачивания.
             </div>

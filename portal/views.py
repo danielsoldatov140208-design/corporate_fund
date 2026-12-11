@@ -132,4 +132,19 @@ def document_preview(request, pk, page_number):
     path = settings.PREVIEW_ROOT / str(pk) / f"page{page_number}.png"
     if not path.is_file():
         raise Http404("Страница не найдена")
-    return FileResponse(open(path, "rb"))
+    response = FileResponse(open(path, "rb"), content_type="image/png")
+    response["Content-Disposition"] = "inline"
+    response["X-Content-Type-Options"] = "nosniff"
+    return response
+
+
+def document_view(request, pk):
+    document = get_object_or_404(Document, pk=pk, is_published=True)
+    page_count = services.count_pages(settings.PREVIEW_ROOT / str(document.id))
+    if not page_count:
+        raise Http404("Предпросмотр документа недоступен")
+    return render(request, "document_view.html", {
+        "document": document,
+        "page_count": page_count,
+        "page_range": range(1, page_count + 1),
+    })

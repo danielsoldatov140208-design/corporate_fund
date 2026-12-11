@@ -261,7 +261,7 @@ const T = {
 
         documentsShort: 'Документы',
 
-        documentsLead: 'Проверенные документы фонда будут доступны для просмотра и скачивания.',
+        documentsLead: 'Проверенные документы фонда.',
 
         documentsEyebrow: 'ПУБЛИЧНАЯ ИНФОРМАЦИЯ',
 
@@ -713,7 +713,7 @@ const T = {
 
         documentsShort: 'Құжаттар',
 
-        documentsLead: 'Қордың расталған құжаттары қарау және жүктеу үшін қолжетімді болады.',
+        documentsLead: 'Қордың расталған құжаттары.',
 
         documentsEyebrow: 'АШЫҚ АҚПАРАТ',
 
@@ -1165,7 +1165,7 @@ const T = {
 
         documentsShort: 'Documents',
 
-        documentsLead: 'Verified fund documents will be available to view and download.',
+        documentsLead: 'Verified fund documents.',
 
         documentsEyebrow: 'PUBLIC INFORMATION',
 

@@ -1,0 +1,33 @@
+databases:
+  - name: fond-practika-db
+    plan: basic-256mb
+    databaseName: fond_practika
+    user: fond_practika
+
+services:
+  - type: web
+    name: fond-practika
+    runtime: python
+    plan: starter
+    buildCommand: bash build.sh
+    startCommand: python manage.py migrate --noinput && gunicorn fundsite.wsgi:application --bind 0.0.0.0:$PORT
+    healthCheckPath: /health/
+    disk:
+      name: fond-practika-files
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: fond-practika-db
+          property: connectionString
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: MEDIA_ROOT
+        value: /var/data/media
+      - key: PRIVATE_MEDIA_ROOT
+        value: /var/data/private_files
+      - key: PREVIEW_ROOT
+        value: /var/data/previews
