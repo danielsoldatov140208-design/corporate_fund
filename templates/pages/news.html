@@ -5,11 +5,9 @@
 </div>
 <div class="editorial-list">
     {% for article in articles %}
-        <a class="editorial-item editorial-item-link" href="{% url 'news_detail' article.pk %}">
+        <a class="editorial-item editorial-item-link{% if not article.image %} editorial-item-no-image{% endif %}" href="{% url 'news_detail' article.pk %}">
             {% if article.image %}
                 <img class="editorial-photo editorial-photo-image" src="{{ article.image.url }}" alt="">
-            {% else %}
-                <span class="editorial-photo editorial-project" aria-hidden="true"></span>
             {% endif %}
             <div class="editorial-copy">
                 <time datetime="{{ article.created_at|date:'c' }}">{{ article.created_at|date:'d.m.Y' }}</time>
@@ -19,6 +17,6 @@
             </div>
         </a>
     {% empty %}
-        <p class="news-empty" data-t="newsEmpty">&#1054;&#1087;&#1091;&#1073;&#1083;&#1080;&#1082;&#1086;&#1074;&#1072;&#1085;&#1085;&#1099;&#1093; &#1085;&#1086;&#1074;&#1086;&#1089;&#1090;&#1077;&#1081; &#1087;&#1086;&#1082;&#1072; &#1085;&#1077;&#1090;.</p>
+        <p class="news-empty" data-t="newsEmpty">Опубликованных новостей пока нет.</p>
     {% endfor %}
 </div>

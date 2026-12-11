@@ -5,23 +5,26 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="theme-color" content="#f7f6f5">
-        <meta name="description" content="&#1060;&#1086;&#1085;&#1076; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1103; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1072;: &#1086;&#1073;&#1088;&#1072;&#1079;&#1086;&#1074;&#1072;&#1085;&#1080;&#1077;, &#1075;&#1088;&#1072;&#1085;&#1090;&#1099; &#1076;&#1083;&#1103; &#1089;&#1090;&#1091;&#1076;&#1077;&#1085;&#1090;&#1086;&#1074;, &#1087;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099; &#1080; &#1087;&#1072;&#1088;&#1090;&#1085;&#1105;&#1088;&#1089;&#1090;&#1074;&#1086;">
+        <meta name="description" content="Фонд развития региона: образование, гранты для студентов, проекты и партнёрство">
         <title>
             {% block title %}
-                &#1056;&#1077;&#1075;&#1080;&#1086;&#1085; &#1074;&#1086;&#1079;&#1084;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1077;&#1081;
+                Регион возможностей
             {% endblock %}
-            &#183; &#1060;&#1086;&#1085;&#1076; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1103; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1072;
+            · Фонд развития региона
         </title>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="{% static 'site.css' %}?v=54">
-        <script defer src="{% static 'site.js' %}?v=31">
+        <script defer src="{% static 'site.js' %}?v=32">
         </script>
     </head>
     <body>
+        <form id="language-sync-form" action="{% url 'set_language' %}" method="post" hidden>
+            {% csrf_token %}
+        </form>
         <a class="skip-link" href="#content" data-t="skip">
-            &#1050; &#1089;&#1086;&#1076;&#1077;&#1088;&#1078;&#1080;&#1084;&#1086;&#1084;&#1091;
+            К содержимому
         </a>
         <header class="header">
             <a href="{% url 'home' %}" class="brand">
@@ -41,19 +44,19 @@
                 <a href="{% url 'home' %}" data-t="navHome"{% if request.resolver_match.url_name == 'home' %} class="active" aria-current="page"{% endif %}>Главная</a>
                 <a href="{% url 'about' %}?section=cluster" data-t="navCluster"{% if request.resolver_match.url_name == 'about' and request.GET.section == 'cluster' %} class="active" aria-current="page"{% endif %}>Всё о кластере</a>
                 <a href="{% url 'about' %}" data-t="nav0"{% if request.resolver_match.url_name == 'about' and request.GET.section != 'cluster' %} class="active" aria-current="page"{% endif %}>
-                    &#1054; &#1092;&#1086;&#1085;&#1076;&#1077;
+                    О фонде
                 </a>
                 <a href="{% url 'trustees' %}" data-t="navTrustees"{% if request.resolver_match.url_name == 'trustees' %} class="active" aria-current="page"{% endif %}>Попечительский совет</a>
                 <a href="{% url 'activity' %}" data-t="navActivity"{% if request.resolver_match.url_name == 'activity' %} class="active" aria-current="page"{% endif %}>Деятельность</a>
                 <a href="{% url 'documents' %}" data-t="nav5"{% if request.resolver_match.url_name == 'documents' %} class="active" aria-current="page"{% endif %}>
-                    &#1044;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1099;
+                    Документы
                 </a>
                 <a href="{% url 'partners' %}" data-t="nav4"{% if request.resolver_match.url_name == 'partners' %} class="active" aria-current="page"{% endif %}>Сотрудничество</a>
-                <a href="{% url 'projects' %}" data-t="nav2"{% if request.resolver_match.url_name == 'projects' %} class="active" aria-current="page"{% endif %}>&#1055;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099;</a>
-                <a href="{% url 'courses' %}" data-t="navCourses"{% if request.resolver_match.url_name == 'courses' %} class="active" aria-current="page"{% endif %}>&#1050;&#1091;&#1088;&#1089;&#1099;</a>
-                <a href="{% url 'forums' %}" data-t="nav3"{% if request.resolver_match.url_name == 'forums' %} class="active" aria-current="page"{% endif %}>&#1060;&#1086;&#1088;&#1091;&#1084;&#1099;</a>
+                <a href="{% url 'projects' %}" data-t="nav2"{% if request.resolver_match.url_name == 'projects' %} class="active" aria-current="page"{% endif %}>Проекты</a>
+                <a href="{% url 'courses' %}" data-t="navCourses"{% if request.resolver_match.url_name == 'courses' %} class="active" aria-current="page"{% endif %}>Курсы</a>
+                <a href="{% url 'forums' %}" data-t="nav3"{% if request.resolver_match.url_name == 'forums' %} class="active" aria-current="page"{% endif %}>Форумы</a>
                 <a href="{% url 'contests' %}"{% if request.resolver_match.url_name == 'contests' %} class="active" aria-current="page"{% endif %}>Конкурсы</a>
-                <a href="{% url 'news' %}" data-t="navNews"{% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %} class="active" aria-current="page"{% endif %}>&#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;</a>
+                <a href="{% url 'news' %}" data-t="navNews"{% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %} class="active" aria-current="page"{% endif %}>Новости</a>
             </nav>
             <div class="header-actions">
                 <div class="languages">
@@ -69,12 +72,12 @@
                 </div>
                 <a class="header-contact" href="{% url 'contact' %}">
                     <span data-t="contact">
-                        &#1050;&#1086;&#1085;&#1090;&#1072;&#1082;&#1090;&#1099;
+                        Контакты
                     </span>
                     
                 </a>
-                <button class="menu-toggle" id="menu-toggle" aria-label="&#1052;&#1077;&#1085;&#1102;">
-                    &#9776;
+                <button class="menu-toggle" id="menu-toggle" aria-label="Меню">
+                    ☰
                 </button>
             </div>
         </header>
@@ -99,28 +102,28 @@
                         <span class="brand-name" data-t="orgShort">КОРПОРАТИВНЫЙ ФОНД РАЗВИТИЯ ОБРАЗОВАТЕЛЬНО-ПРОИЗВОДСТВЕННОГО КЛАСТЕРА ИННОВАЦИОННЫХ ТЕХНОЛОГИЙ</span>
                     </a>
                     <p data-t="footerAbout">
-                        &#1048;&#1085;&#1074;&#1077;&#1089;&#1090;&#1080;&#1088;&#1091;&#1077;&#1084; &#1074; &#1079;&#1085;&#1072;&#1085;&#1080;&#1103;, &#1080;&#1085;&#1092;&#1088;&#1072;&#1089;&#1090;&#1088;&#1091;&#1082;&#1090;&#1091;&#1088;&#1091; &#1080; &#1087;&#1086;&#1090;&#1077;&#1085;&#1094;&#1080;&#1072;&#1083; &#1083;&#1102;&#1076;&#1077;&#1081;.
+                        Инвестируем в знания, инфраструктуру и потенциал людей.
                     </p>
                     <a class="footer-student-link" href="{% url 'grants' %}" data-t="footerGrants">
-                        &#1042;&#1086;&#1079;&#1084;&#1086;&#1078;&#1085;&#1086;&#1089;&#1090;&#1080; &#1076;&#1083;&#1103; &#1089;&#1090;&#1091;&#1076;&#1077;&#1085;&#1090;&#1086;&#1074; 
+                        Возможности для студентов
                     </a>
                 </div>
                 <div class="footer-col">
                     <span data-t="footerNav">
-                        &#1056;&#1040;&#1047;&#1044;&#1045;&#1051;&#1067;
+                        РАЗДЕЛЫ
                     </span>
                     <a href="{% url 'about' %}" data-t="nav0">
-                        &#1054; &#1092;&#1086;&#1085;&#1076;&#1077;
+                        О фонде
                     </a>
                     <a href="{% url 'grants' %}" data-t="nav1">
-                        &#1043;&#1088;&#1072;&#1085;&#1090;&#1099; &#1089;&#1090;&#1091;&#1076;&#1077;&#1085;&#1090;&#1072;&#1084;
+                        Гранты студентам
                     </a>
                     <a href="{% url 'projects' %}" data-t="nav2">
-                        &#1055;&#1088;&#1086;&#1077;&#1082;&#1090;&#1099;
+                        Проекты
                     </a>
-                    <a href="{% url 'courses' %}" data-t="navCourses">&#1050;&#1091;&#1088;&#1089;&#1099;</a>
+                    <a href="{% url 'courses' %}" data-t="navCourses">Курсы</a>
                     <a href="{% url 'forums' %}" data-t="nav3">
-                        &#1060;&#1086;&#1088;&#1091;&#1084;&#1099;
+                        Форумы
                     </a>
                     <a href="{% url 'partners' %}" data-t="nav4">
                         Сотрудничество
@@ -128,31 +131,31 @@
                     <a href="{% url 'trustees' %}" data-t="navTrustees">Попечительский совет</a>
                     <a href="{% url 'activity' %}" data-t="navActivity">Деятельность</a>
                     <a href="{% url 'documents' %}" data-t="nav5">
-                        &#1044;&#1086;&#1082;&#1091;&#1084;&#1077;&#1085;&#1090;&#1099;
+                        Документы
                     </a>
                     <a href="{% url 'contests' %}">Конкурсы</a>
                     <a href="{% url 'news' %}" data-t="navNews">
-                        &#1053;&#1086;&#1074;&#1086;&#1089;&#1090;&#1080;
+                        Новости
                     </a>
                 </div>
                 <div class="footer-col">
                     <span data-t="footerContacts">
-                        &#1050;&#1054;&#1053;&#1058;&#1040;&#1050;&#1058;&#1067;
+                        КОНТАКТЫ
                     </span>
                     <p>
-                        &#8982;
+                        ⌖
                         <span{% if not site_settings.address %} data-t="address"{% endif %}>
                             {{ site_settings.address|default:"Республика Казахстан · адрес уточняется" }}
                         </span>
                     </p>
                     <p>
-                        &#9993;
+                        ✉
                         <span{% if not site_settings.email %} data-t="email"{% endif %}>
                             {% if site_settings.email %}<a href="mailto:{{ site_settings.email }}">{{ site_settings.email }}</a>{% else %}Электронная почта уточняется{% endif %}
                         </span>
                     </p>
                     <p>
-                        &#9742;
+                        ☎
                         <span{% if not site_settings.phone %} data-t="phone"{% endif %}>
                             {% if site_settings.phone %}<a href="tel:{{ site_settings.phone }}">{{ site_settings.phone }}</a>{% else %}Телефон уточняется{% endif %}
                         </span>
@@ -160,15 +163,15 @@
                     {% if site_settings.working_hours %}<p>{{ site_settings.working_hours }}</p>{% endif %}
                 </div>
                 <div class="footer-stamp" data-t="org">
-                    &#1050;&#1054;&#1056;&#1055;&#1054;&#1056;&#1040;&#1058;&#1048;&#1042;&#1053;&#1067;&#1049; &#1060;&#1054;&#1053;&#1044; &#1056;&#1040;&#1047;&#1042;&#1048;&#1058;&#1048;&#1071; &#1056;&#1045;&#1043;&#1048;&#1054;&#1053;&#1040;&#1051;&#1068;&#1053;&#1054;&#1043;&#1054; &#1054;&#1041;&#1056;&#1040;&#1047;&#1054;&#1042;&#1040;&#1058;&#1045;&#1051;&#1068;&#1053;&#1054;-&#1055;&#1056;&#1054;&#1048;&#1047;&#1042;&#1054;&#1044;&#1057;&#1058;&#1042;&#1045;&#1053;&#1053;&#1054;&#1043;&#1054; &#1050;&#1051;&#1040;&#1057;&#1058;&#1045;&#1056;&#1040;
+                    КОРПОРАТИВНЫЙ ФОНД РАЗВИТИЯ РЕГИОНАЛЬНОГО ОБРАЗОВАТЕЛЬНО-ПРОИЗВОДСТВЕННОГО КЛАСТЕРА
                 </div>
             </div>
             <div class="footer-bottom">
                 <span data-t="rights">
-                    &#169; 2026 &#1050;&#1086;&#1088;&#1087;&#1086;&#1088;&#1072;&#1090;&#1080;&#1074;&#1085;&#1099;&#1081; &#1092;&#1086;&#1085;&#1076; &#1088;&#1072;&#1079;&#1074;&#1080;&#1090;&#1080;&#1103; &#1088;&#1077;&#1075;&#1080;&#1086;&#1085;&#1072;&#1083;&#1100;&#1085;&#1086;&#1075;&#1086; &#1086;&#1073;&#1088;&#1072;&#1079;&#1086;&#1074;&#1072;&#1090;&#1077;&#1083;&#1100;&#1085;&#1086;-&#1087;&#1088;&#1086;&#1080;&#1079;&#1074;&#1086;&#1076;&#1089;&#1090;&#1074;&#1077;&#1085;&#1085;&#1086;&#1075;&#1086; &#1082;&#1083;&#1072;&#1089;&#1090;&#1077;&#1088;&#1072;
+                    © 2026 Корпоративный фонд развития регионального образовательно-производственного кластера
                 </span>
                 <span data-t="legal">
-                    &#1044;&#1077;&#1084;&#1086;&#1085;&#1089;&#1090;&#1088;&#1072;&#1094;&#1080;&#1086;&#1085;&#1085;&#1099;&#1081; &#1089;&#1072;&#1081;&#1090; &#183; &#1076;&#1072;&#1085;&#1085;&#1099;&#1077; &#1091;&#1090;&#1086;&#1095;&#1085;&#1103;&#1102;&#1090;&#1089;&#1103;
+                    Демонстрационный сайт · данные уточняются
                 </span>
             </div>
         </footer>

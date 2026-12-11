@@ -1994,33 +1994,46 @@ footer {
 
 .page-grants .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1500&q=90');
+        url('/static/images/rooms/it-classroom.jpg');
     background-position: center 40%
 }
 
 .page-about .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/cowork.jpg')
 }
 
 .page-projects .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/jobs.jpg')
 }
 
 .page-documents .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/forum-meeting.png')
 }
 
 .page-news .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/forum-training.png')
 }
 
 .page-contact .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/forum-meeting.png')
+}
+
+.page-trustees .page-hero-art,
+.page-activity .page-hero-art,
+.page-courses .page-hero-art,
+.page-contests .page-hero-art {
+    background-image: linear-gradient(90deg, var(--surface), #172b3c20),
+        url('/static/images/rooms/forum-training.png')
+}
+
+.page-partners .page-hero-art {
+    background-image: linear-gradient(90deg, var(--surface), #172b3c20),
+        url('/static/images/rooms/cowork.jpg')
 }
 
 .page-grants .featured-info {
@@ -3005,12 +3018,12 @@ footer {
 
 .page-forums .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/forum-meeting.png')
 }
 
 .page-partners .page-hero-art {
     background-image: linear-gradient(90deg, var(--surface), #172b3c20),
-        url('https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1500&q=90')
+        url('/static/images/rooms/cowork.jpg')
 }
 
 .page-forums .page-hero-inner,
@@ -3374,6 +3387,10 @@ footer {
 @media(prefers-reduced-motion:reduce){.partner-logo-ribbon .partner-logo-track{animation:logoMarqueeThree 32s linear infinite}}
 .editorial-item > .editorial-photo-image{object-fit:contain;background:transparent}
 .editorial-item-no-image{grid-template-columns:minmax(0,1fr)}
+.home-news-track .home-news-card-no-image{grid-template-columns:1fr}
+.editorial-item-link .editorial-copy{padding:14px 18px;border-radius:10px;background:rgba(255,255,255,.96)}
+.news-detail.section-wrap{width:calc(100% - 24px);max-width:none}
+.news-detail-article{width:100%;max-width:none;margin:24px auto 0;padding:clamp(18px,2.5vw,36px);border-radius:16px;background:#f1f3f5}
 
 .cluster-page-content{max-width:1180px;margin-inline:auto}
 .cluster-intro-panel{padding:clamp(26px,4vw,48px);border-radius:22px;background:var(--surface-2);border:1px solid var(--line)}
@@ -3461,6 +3478,50 @@ footer {
 .trustee-card .editorial-copy p{margin:0;font-size:13px;line-height:1.6}
 @media(max-width:600px){.trustee-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.trustee-card .editorial-copy{padding:14px}.trustee-card .editorial-copy h3{font-size:15px}.trustee-card .editorial-copy p{font-size:11px}}
 
+/* Responsive layout: adapt to available viewport width, regardless of device type. */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;overflow-x:hidden}
+body{min-width:320px;width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+.section-wrap,.page-body,.cluster-page-content{width:min(calc(100% - clamp(36px,10vw,152px)),1440px);margin-inline:auto}
+.page-cards,.editorial-list,.project-grid,.trustee-grid,.cluster-photo-grid,.cluster-platform-grid,.cluster-action-list,.cluster-roadmap,.cluster-management{min-width:0}
+.page-cards>* ,.editorial-list>* ,.cluster-photo-grid>*{min-width:0}
+
+@media (min-width: 1600px){
+    .section-wrap,.page-body,.cluster-page-content{width:min(90vw,1440px)}
+}
+
+@media (max-width: 1000px){
+    .page-cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+    .footer-main{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .editorial-item-link{grid-template-columns:minmax(150px,32%) minmax(0,1fr)}
+}
+
+@media (max-width: 760px){
+    .section-wrap,.page-body,.cluster-page-content{width:calc(100% - 36px)}
+    .page-hero{min-height:300px}
+    .page-hero-inner{width:100%;padding:40px 0 34px}
+    .page-hero h1{font-size:clamp(32px,9vw,48px);overflow-wrap:anywhere}
+    .page-hero-inner>p{max-width:42ch}
+    .page-hero-art{left:15%;opacity:.28}
+    .page-cards,.footer-main,.cluster-photo-grid,.cluster-platform-grid,.cluster-action-list,.cluster-roadmap,.cluster-management{grid-template-columns:1fr!important}
+    .editorial-item-link{grid-template-columns:120px minmax(0,1fr);gap:14px}
+    .editorial-photo-image{height:130px}
+    .cluster-photo-grid figure,.cluster-photo-grid figure:nth-child(4),.cluster-photo-grid figure:nth-child(5){grid-column:auto}
+    .cluster-photo-grid img{height:clamp(170px,55vw,280px)}
+    .footer-bottom{flex-wrap:wrap;gap:12px}
+}
+
+@media (max-width: 420px){
+    .section-wrap,.page-body,.cluster-page-content{width:calc(100% - 28px)}
+    .page-hero{min-height:270px}
+    .page-hero-inner{padding-block:32px 28px}
+    .editorial-item-link{grid-template-columns:1fr}
+    .editorial-item-link .editorial-photo-image{height:190px}
+    .trustee-grid{grid-template-columns:1fr!important}
+    .header{padding-inline:14px}
+}
+
 .cluster-photo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
 .cluster-photo-grid figure{grid-column:span 2;min-width:0;margin:0;overflow:hidden;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
 .cluster-photo-grid figure:nth-child(4),.cluster-photo-grid figure:nth-child(5){grid-column:span 3}
@@ -3468,6 +3529,7 @@ footer {
 .cluster-photo-grid figure:hover img{transform:scale(1.035)}
 .cluster-photo-grid figcaption{padding:12px 15px;color:var(--muted);font-size:12px}
 .page-cluster .page-hero-art{background-image:linear-gradient(90deg,rgba(41,35,38,.74),rgba(41,35,38,.12)),url('/static/images/cluster/forum-overview.jpeg')}
+.forum-photo{background-image:url('/static/images/rooms/forum-training.png')}
 @media(max-width:760px){.cluster-photo-grid{grid-template-columns:1fr 1fr}.cluster-photo-grid figure,.cluster-photo-grid figure:nth-child(4),.cluster-photo-grid figure:nth-child(5){grid-column:auto}.cluster-photo-grid img{height:150px}}
 
 .header {

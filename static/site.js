@@ -1392,7 +1392,7 @@ function savePreference(key, value) {
 
 
 
-function applyLanguage(language) {
+function applyLanguage(language, syncServer = false) {
 
     const translations = T[language] || T.ru;
 
@@ -1429,6 +1429,21 @@ function applyLanguage(language) {
     });
 
     savePreference('site-language', language);
+
+    if (syncServer) {
+        const form = document.getElementById('language-sync-form');
+        if (form) {
+            const formData = new FormData(form);
+            formData.set('language', language);
+            formData.set('next', window.location.pathname + window.location.search + window.location.hash);
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                credentials: 'same-origin',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            }).catch((error) => console.error('Не удалось сохранить язык на сервере:', error));
+        }
+    }
 
     window.dispatchEvent(new Event('site-language-change'));
 
@@ -1516,7 +1531,7 @@ function initializePageControls() {
 
             if (languageButton) {
 
-                applyLanguage(languageButton.dataset.lang);
+                applyLanguage(languageButton.dataset.lang, true);
 
                 return;
 

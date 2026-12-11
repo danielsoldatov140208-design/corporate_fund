@@ -65,11 +65,9 @@
         <div class="home-news-heading"><span>НОВОСТИ КЛАСТЕРА</span><a href="{% url 'news' %}">Все новости</a></div>
         <div class="home-news-track">
             {% for article in latest_news %}
-                <a class="home-news-card" href="{% url 'news_detail' article.pk %}">
+                <a class="home-news-card{% if not article.image %} home-news-card-no-image{% endif %}" href="{% url 'news_detail' article.pk %}">
                     {% if article.image %}
                         <img class="home-news-image" src="{{ article.image.url }}" alt="">
-                    {% else %}
-                        <span class="home-news-image editorial-project" aria-hidden="true"></span>
                     {% endif %}
                     <span class="home-news-copy">
                         <time>{{ article.created_at|date:'d.m.Y' }}</time>
@@ -80,11 +78,9 @@
                </a>
             {% endfor %}
             {% for article in latest_news %}
-                <a class="home-news-card" href="{% url 'news_detail' article.pk %}" aria-hidden="true" tabindex="-1">
+                <a class="home-news-card{% if not article.image %} home-news-card-no-image{% endif %}" href="{% url 'news_detail' article.pk %}" aria-hidden="true" tabindex="-1">
                     {% if article.image %}
                         <img class="home-news-image" src="{{ article.image.url }}" alt="">
-                    {% else %}
-                        <span class="home-news-image editorial-project"></span>
                     {% endif %}
                     <span class="home-news-copy">
                         <time>{{ article.created_at|date:'d.m.Y' }}</time>
@@ -94,7 +90,7 @@
                     </span>
                </a>
             {% empty %}
-                <p class="news-empty" data-t="newsEmpty">&#1054;&#1087;&#1091;&#1073;&#1083;&#1080;&#1082;&#1086;&#1074;&#1072;&#1085;&#1085;&#1099;&#1093; &#1085;&#1086;&#1074;&#1086;&#1089;&#1090;&#1077;&#1081; &#1087;&#1086;&#1082;&#1072; &#1085;&#1077;&#1090;.</p>
+                <p class="news-empty" data-t="newsEmpty">Опубликованных новостей пока нет.</p>
             {% endfor %}
         </div>
     </section>

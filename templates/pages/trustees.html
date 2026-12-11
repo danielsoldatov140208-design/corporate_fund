@@ -8,8 +8,6 @@
         <article class="editorial-item trustee-card">
             {% if trustee.image %}
                 <img class="editorial-photo editorial-photo-image" src="{{ trustee.image.url }}" alt="{{ trustee.name }}">
-            {% else %}
-                <span class="editorial-photo editorial-project" aria-hidden="true"></span>
             {% endif %}
             <div class="editorial-copy">
                 <h3>{{ trustee.name }}</h3>

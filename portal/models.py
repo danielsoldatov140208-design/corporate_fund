@@ -7,7 +7,7 @@ class News(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
     is_published = models.BooleanField(default=False) 
     short_description = models.CharField(max_length=300)
-    image = models.ImageField(upload_to="news/")
+    image = models.ImageField(upload_to="news/", blank=True)
 
     def __str__(self):
         return self.title
@@ -26,7 +26,7 @@ class Document(models.Model):
 
 class Partner(models.Model):
     name = models.CharField(max_length=200)
-    logo = models.ImageField(upload_to="partners/")
+    logo = models.ImageField(upload_to="partners/", blank=True)
     description = models.TextField()
     website = models.URLField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -57,7 +57,7 @@ class Event(models.Model):
     title = models.CharField(max_length=200)
     short_description  = models.CharField(max_length=300)
     content = models.TextField()
-    image = models.ImageField(upload_to="events/")
+    image = models.ImageField(upload_to="events/", blank=True)
     location = models.CharField(max_length=200)
     event_date = models.DateField()
     created_at = models.DateTimeField(auto_now_add=True)
@@ -86,7 +86,7 @@ class SiteSettings(models.Model):
 class Trustee(models.Model):
     name = models.CharField(max_length=100)
     job_title = models.CharField(max_length=100)
-    image = models.ImageField(upload_to="photos_trustees/")
+    image = models.ImageField(upload_to="photos_trustees/", blank=True)
     is_published = models.BooleanField(default=False)
     priority = models.PositiveIntegerField(default=1)
 
