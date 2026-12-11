@@ -4,7 +4,8 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 MEDIA_ROOT = BASE_DIR / "media"
 MEDIA_URL = "/media/"
-
+PRIVATE_MEDIA_ROOT = BASE_DIR / "private_files"
+PREVIEW_ROOT = BASE_DIR / "previews"
 
 SECRET_KEY = 'demo-only-change-before-deployment'
 DEBUG = True
