@@ -7,7 +7,6 @@ from portal import services
 
 PAGES = {
     'about': 'О фонде',
-    'grants': 'Гранты студентам',
     'projects': 'Проекты',
     'courses': 'Курсы',
     'forums': 'Форумы и события',
@@ -47,10 +46,6 @@ def about(request):
     return page(request, 'about')
 
 
-def grants(request):
-    return page(request, 'grants')
-
-
 def projects(request):
     projects = Project.objects.filter(is_published=True)
     return page(request, 'projects',{"projects":projects})
@@ -63,6 +58,11 @@ def courses(request):
 def forums(request):
     events = Event.objects.filter(is_published=True).order_by("-event_date")
     return page(request, 'forums',{"events":events})
+
+
+def events(request):
+    events = Event.objects.filter(is_published=True).order_by("-event_date")
+    return page(request, 'forums', {"events": events})
 
 
 def event_detail(request, pk):

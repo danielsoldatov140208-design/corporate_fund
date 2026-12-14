@@ -21,7 +21,7 @@ admin.site.register(News,NewsAdmin)
 class DocumentAdmin(admin.ModelAdmin):
     list_display = ("id","title","created_at","is_published")
     search_fields = ("title","description")
-    list_filter = ("is_published","created_at")
+    list_filter = ("is_published","created_at","language")
     list_display_links = ("title","created_at","is_published")
 
     def save_model(self, request, obj, form, change):

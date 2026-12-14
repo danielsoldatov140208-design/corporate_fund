@@ -5,7 +5,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width,initial-scale=1">
         <meta name="theme-color" content="#f7f6f5">
-        <meta name="description" content="Фонд развития региона: образование, гранты для студентов, проекты и партнёрство">
+        <meta name="description" content="Фонд развития региона: образование, проекты и партнёрство">
         <title>
             {% block title %}
                 Регион возможностей
@@ -15,8 +15,8 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="{% static 'site.css' %}?v=54">
-        <script defer src="{% static 'site.js' %}?v=32">
+        <link rel="stylesheet" href="{% static 'site.css' %}?v=55">
+        <script defer src="{% static 'site.js' %}?v=36">
         </script>
     </head>
     <body>
@@ -55,6 +55,7 @@
                 <a href="{% url 'projects' %}" data-t="nav2"{% if request.resolver_match.url_name == 'projects' %} class="active" aria-current="page"{% endif %}>Проекты</a>
                 <a href="{% url 'courses' %}" data-t="navCourses"{% if request.resolver_match.url_name == 'courses' %} class="active" aria-current="page"{% endif %}>Курсы</a>
                 <a href="{% url 'forums' %}" data-t="nav3"{% if request.resolver_match.url_name == 'forums' %} class="active" aria-current="page"{% endif %}>Форумы</a>
+                <a href="{% url 'events' %}" data-t="navEvents"{% if request.resolver_match.url_name == 'events' %} class="active" aria-current="page"{% endif %}>Мероприятия</a>
                 <a href="{% url 'contests' %}"{% if request.resolver_match.url_name == 'contests' %} class="active" aria-current="page"{% endif %}>Конкурсы</a>
                 <a href="{% url 'news' %}" data-t="navNews"{% if request.resolver_match.url_name == 'news' or request.resolver_match.url_name == 'news_detail' %} class="active" aria-current="page"{% endif %}>Новости</a>
             </nav>
@@ -104,9 +105,6 @@
                     <p data-t="footerAbout">
                         Инвестируем в знания, инфраструктуру и потенциал людей.
                     </p>
-                    <a class="footer-student-link" href="{% url 'grants' %}" data-t="footerGrants">
-                        Возможности для студентов
-                    </a>
                 </div>
                 <div class="footer-col">
                     <span data-t="footerNav">
@@ -115,15 +113,15 @@
                     <a href="{% url 'about' %}" data-t="nav0">
                         О фонде
                     </a>
-                    <a href="{% url 'grants' %}" data-t="nav1">
-                        Гранты студентам
-                    </a>
                     <a href="{% url 'projects' %}" data-t="nav2">
                         Проекты
                     </a>
                     <a href="{% url 'courses' %}" data-t="navCourses">Курсы</a>
                     <a href="{% url 'forums' %}" data-t="nav3">
                         Форумы
+                    </a>
+                    <a href="{% url 'events' %}" data-t="navEvents">
+                        Мероприятия
                     </a>
                     <a href="{% url 'partners' %}" data-t="nav4">
                         Сотрудничество
@@ -165,14 +163,6 @@
                 <div class="footer-stamp" data-t="org">
                     КОРПОРАТИВНЫЙ ФОНД РАЗВИТИЯ РЕГИОНАЛЬНОГО ОБРАЗОВАТЕЛЬНО-ПРОИЗВОДСТВЕННОГО КЛАСТЕРА
                 </div>
-            </div>
-            <div class="footer-bottom">
-                <span data-t="rights">
-                    © 2026 Корпоративный фонд развития регионального образовательно-производственного кластера
-                </span>
-                <span data-t="legal">
-                    Демонстрационный сайт · данные уточняются
-                </span>
             </div>
         </footer>
     </body>

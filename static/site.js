@@ -46,11 +46,11 @@ const T = {
 
         nav0: 'О фонде',
 
-        nav1: 'Гранты студентам',
-
         nav2: 'Проекты',
 
         nav3: 'Форумы',
+
+        navEvents: 'Мероприятия',
 
         nav4: 'Сотрудничество',
 
@@ -78,8 +78,6 @@ const T = {
 
         footerAbout: 'Инвестируем в знания, инфраструктуру и потенциал людей.',
 
-        footerGrants: 'Возможности для студентов ',
-
         footerNav: 'РАЗДЕЛЫ',
 
         footerContacts: 'КОНТАКТЫ',
@@ -92,18 +90,14 @@ const T = {
 
         org: 'КОРПОРАТИВНЫЙ ФОНД РАЗВИТИЯ РЕГИОНАЛЬНОГО ОБРАЗОВАТЕЛЬНО-ПРОИЗВОДСТВЕННОГО КЛАСТЕРА ИННОВАЦИОННЫХ ТЕХНОЛОГИЙ',
 
-        rights: '© 2025 Корпоративный фонд развития регионального образовательно-производственного кластера',
-
-        legal: 'Демонстрационный сайт · данные уточняются',
-
         homeKicker: 'ТАЛАНТУ НУЖЕН ШАНС',
 
         homeTitle: 'Твоё образование.<br>Твоя точка старта.',
 
-        homeLead: 'Открываем студентам путь к грантам и практике, а партнёрам — возможность вкладываться в будущее региона.',
+        homeLead: 'Открываем студентам путь к практике, а партнёрам — возможность вкладываться в будущее региона.',
         homeSlogan: '\u0420\u0430\u0437\u0432\u0438\u0442\u0438\u0435 \u0447\u0435\u0440\u0435\u0437 \u043f\u0435\u0440\u0435\u0434\u043e\u0432\u044b\u0435 \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u0438 \u043a \u0441\u043e\u0432\u0440\u0435\u043c\u0435\u043d\u043d\u044b\u043c \u043d\u0430\u0432\u044b\u043a\u0430\u043c.',
 
-        studentCta: 'Найти грантовую возможность',
+        studentCta: 'Узнать о возможностях',
 
         partnerCta: 'Стать партнёром',
 
@@ -115,9 +109,9 @@ const T = {
 
         studentTitle: 'Учись. Пробуй.<br>Получай поддержку.',
 
-        studentText: 'Грантовые возможности, понятные условия и шаги подачи — собрали в одном месте.',
+        studentText: 'Полезные возможности, понятные условия и шаги участия — собрали в одном месте.',
 
-        studentLink: 'К грантам',
+        studentLink: 'Подробнее',
 
         investorTitle: 'Вкладывайте<br>в потенциал региона.',
 
@@ -141,7 +135,7 @@ const T = {
 
         pillarsLead: 'От первых учебных возможностей до проектов, меняющих региональную экономику.',
 
-        area0: 'Гранты и развитие студентов',
+        area0: 'Развитие студентов',
 
         area1: 'Современная среда обучения',
 
@@ -169,7 +163,7 @@ const T = {
 
         demoLabel: 'ДЕМО-МАТЕРИАЛ',
 
-        news0: 'Как подготовиться к подаче на грант',
+        news0: 'Как подготовиться к участию в программе',
 
         news1: 'Зачем образованию партнёрство с индустрией',
 
@@ -189,7 +183,7 @@ const T = {
 
         aboutStatement: 'Дать людям и идеям опору для развития.',
 
-        aboutBody: 'Корпоративный фонд развития регионального образовательно-производственного кластера создан как площадка для долгосрочного сотрудничества образования, бизнеса и общества. Фактические сведения об организации добавляются после подтверждения.',
+        aboutBody: 'Корпоративный фонд содействует развитию кластера посредством привлечения, аккумулирования и целевого использования финансовых, имущественных и интеллектуальных средств.',
 
         aboutCard1: 'Миссия',
 
@@ -202,32 +196,6 @@ const T = {
         aboutCard3: 'Задачи',
 
         aboutText3: 'Развивать образовательную инфраструктуру, поддерживать студентов и связывать образование с производством.',
-
-        grantsKicker: 'СТУДЕНТАМ · ВОЗМОЖНОСТИ',
-
-        grantsTitle: 'Гранты студентам',
-
-        grantsShort: 'Гранты',
-
-        grantsLead: 'Поддержка для тех, кто хочет учиться, развивать навыки и приносить пользу своему региону.',
-
-        grantsEyebrow: 'ТВОЙ МАРШРУТ',
-
-        grantsStatement: 'Следующий шаг начинается с твоей идеи.',
-
-        grantsBody: 'Информация о действующих конкурсах пока не предоставлена. Следите за обновлениями и подготовьте базовые материалы заранее. Условия, сроки и суммы появятся только после официального подтверждения.',
-
-        grantsCard1: 'Найди программу',
-
-        grantsText1: 'Читайте официальные условия конкурса: кто может подать заявку, какие направления поддерживаются и каковы сроки.',
-
-        grantsCard2: 'Подготовь заявку',
-
-        grantsText2: 'Сформулируйте цель обучения, соберите необходимые документы и проверьте заявку перед отправкой.',
-
-        grantsCard3: 'Уточни детали',
-
-        grantsText3: 'Задайте вопрос команде фонда. Не отправляйте персональные документы через демонстрационный сайт.',
 
         projectsKicker: 'ИДЕИ · РЕАЛИЗАЦИЯ',
 
@@ -298,7 +266,7 @@ const T = {
 
         newsCard1: 'Возможности студентам',
 
-        newsText1: 'Объявления о грантах, конкурсах, встречах и образовательных программах.',
+        newsText1: 'Объявления о конкурсах, встречах и образовательных программах.',
 
         newsCard2: 'Истории проектов',
 
@@ -314,7 +282,7 @@ const T = {
 
         contactShort: 'Контакты',
 
-        contactLead: 'Есть вопрос о грантах, проекте или партнёрстве? Напишите команде фонда.',
+        contactLead: 'Есть вопрос о проекте или партнёрстве? Напишите команде фонда.',
 
         contactEyebrow: 'ОБСУДИМ ВАШУ ИДЕЮ',
 
@@ -346,9 +314,9 @@ const T = {
 
         storyTitle: 'Среда, где можно попробовать больше.',
 
-        storyText: 'Грант — это не только поддержка. Это пространство для обучения, практики и смелых первых шагов.',
+        storyText: 'Поддержка открывает пространство для обучения, практики и смелых первых шагов.',
 
-        storyLink: 'Посмотреть путь к гранту',
+        storyLink: 'Подробнее',
 
         forumsEyebrow: 'ПЛОЩАДКА ДЛЯ ДИАЛОГА',
 
@@ -372,7 +340,7 @@ const T = {
 
         forumsText1: 'Как соединить учебные программы с реальными задачами производства и бизнеса.',
 
-        forumsTopic2: 'Гранты и новые возможности',
+        forumsTopic2: 'Новые возможности',
 
         forumsText2: 'Как сделать образовательную поддержку понятной и доступной студентам.',
 
@@ -398,7 +366,7 @@ const T = {
 
         partnersStatement: 'Партнёрство начинается с общей цели.',
 
-        partnersBody: 'Мы открыты к сотрудничеству с образовательными организациями, компаниями, экспертами и грантодателями. Список партнёров будет опубликован после согласования.',
+        partnersBody: 'Мы открыты к сотрудничеству с образовательными организациями, компаниями и экспертами. Список партнёров будет опубликован после согласования.',
 
         partnerType1: 'Образование',
 
@@ -414,7 +382,7 @@ const T = {
 
         partnerType4: 'Поддержка',
 
-        partnerType4Text: 'Грантодатели · фонды · инициативы',
+        partnerType4Text: 'Фонды · инициативы · проекты',
 
         partnerInviteLabel: 'ОТКРЫТЫ К ДИАЛОГУ',
 
@@ -423,14 +391,6 @@ const T = {
         partnerInviteText: 'Расскажите о своей экспертизе или инициативе. Обсудим возможные форматы сотрудничества.',
 
         partnerInviteCta: 'Обсудить сотрудничество',
-
-        grantNoteTitle: 'Сначала — проверенная информация',
-
-        grantNoteText: 'Объявления о грантах появятся после подтверждения условий и сроков.',
-
-        grantCalloutLabel: 'ВАЖНО',
-
-        grantCallout: 'Ориентируйся только на официальные условия конкурса.',
 
         aboutPrincipleTag: 'НАШ ПОДХОД',
 
@@ -498,11 +458,11 @@ const T = {
 
         nav0: 'Қор туралы',
 
-        nav1: 'Студенттерге гранттар',
-
         nav2: 'Жобалар',
 
         nav3: 'Форумдар',
+
+        navEvents: 'Іс-шаралар',
 
         nav4: 'Ынтымақтастық',
 
@@ -530,8 +490,6 @@ const T = {
 
         footerAbout: 'Білімге, инфрақұрылымға және адам әлеуетіне инвестиция саламыз.',
 
-        footerGrants: 'Студенттерге мүмкіндіктер ',
-
         footerNav: 'БӨЛІМДЕР',
 
         footerContacts: 'БАЙЛАНЫС',
@@ -544,18 +502,16 @@ const T = {
 
         org: 'ӨҢІРЛІК БІЛІМ БЕРУ-ӨНДІРІСТІК ИННОВАЦИЯЛЫҚ ТЕХНОЛОГИЯЛАР КЛАСТЕРІН ДАМЫТУ КОРПОРАТИВТІК ҚОРЫ',
 
-        rights: '© 2025 Өңірлік білім беру-өндірістік кластерді дамыту корпоративтік қоры',
-
         legal: 'Демонстрациялық сайт · деректер нақтылануда',
 
         homeKicker: 'ТАЛАНТҚА МҮМКІНДІК КЕРЕК',
 
         homeTitle: 'Білімің.<br>Бастау нүктең.',
 
-        homeLead: 'Студенттерге грант пен тәжірибеге жол ашамыз, ал серіктестерге өңір болашағына үлес қосуға мүмкіндік береміз.',
+        homeLead: 'Студенттерге тәжірибе жинауға жол ашамыз, ал серіктестерге өңір болашағына үлес қосуға мүмкіндік береміз.',
         homeSlogan: '\u0411\u0456\u043b\u0456\u043c, \u0442\u0435\u0445\u043d\u043e\u043b\u043e\u0433\u0438\u044f \u0436\u04d9\u043d\u0435 \u0441\u0435\u0440\u0456\u043a\u0442\u0435\u0441\u0442\u0456\u043a \u0430\u0440\u049b\u044b\u043b\u044b \u04e9\u04a3\u0456\u0440\u0434\u0456 \u0434\u0430\u043c\u044b\u0442\u0430\u043c\u044b\u0437.',
 
-        studentCta: 'Грант мүмкіндігін табу',
+        studentCta: 'Мүмкіндіктер туралы білу',
 
         partnerCta: 'Серіктес болу',
 
@@ -567,9 +523,9 @@ const T = {
 
         studentTitle: 'Оқы. Байқап көр.<br>Қолдау ал.',
 
-        studentText: 'Грант мүмкіндіктері, түсінікті талаптар мен өтінім беру қадамдары — барлығы бір жерде.',
+        studentText: 'Пайдалы мүмкіндіктер, түсінікті талаптар мен қатысу қадамдары — барлығы бір жерде.',
 
-        studentLink: 'Гранттарға',
+        studentLink: 'Толығырақ',
 
         investorTitle: 'Өңір әлеуетіне<br>үлес қосыңыз.',
 
@@ -593,7 +549,7 @@ const T = {
 
         pillarsLead: 'Алғашқы мүмкіндіктерден өңір экономикасын өзгертетін жобаларға дейін.',
 
-        area0: 'Гранттар және студенттерді дамыту',
+        area0: 'Студенттерді дамыту',
 
         area1: 'Заманауи оқу ортасы',
 
@@ -621,7 +577,7 @@ const T = {
 
         demoLabel: 'ДЕМО-МАТЕРИАЛ',
 
-        news0: 'Грантқа өтінімге қалай дайындалуға болады',
+        news0: 'Бағдарламаға қатысуға қалай дайындалуға болады',
 
         news1: 'Білімге өндірістік серіктестік не үшін қажет',
 
@@ -654,32 +610,6 @@ const T = {
         aboutCard3: 'Міндеттер',
 
         aboutText3: 'Білім беру инфрақұрылымын дамыту, студенттерді қолдау және білім мен өндірісті байланыстыру.',
-
-        grantsKicker: 'СТУДЕНТТЕРГЕ · МҮМКІНДІКТЕР',
-
-        grantsTitle: 'Студенттерге гранттар',
-
-        grantsShort: 'Гранттар',
-
-        grantsLead: 'Оқуға, дағдыларды дамытуға және өңірге пайда әкелуге ұмтылатындарға қолдау.',
-
-        grantsEyebrow: 'СЕНІҢ БАҒЫТЫҢ',
-
-        grantsStatement: 'Келесі қадам сенің идеяңнан басталады.',
-
-        grantsBody: 'Қолданыстағы конкурстар туралы ақпарат әзірге берілмеген. Ресми шарттарды, мерзімдерді және сомаларды қор растағаннан кейін жариялаймыз.',
-
-        grantsCard1: 'Бағдарламаны тап',
-
-        grantsText1: 'Конкурс талаптарын, қатысушыларды, бағыттарды және мерзімдерді оқыңыз.',
-
-        grantsCard2: 'Өтінімді дайында',
-
-        grantsText2: 'Оқу мақсатын тұжырымдап, қажет құжаттарды жинап, өтінімді тексеріңіз.',
-
-        grantsCard3: 'Мәліметті нақтыла',
-
-        grantsText3: 'Қорға хабарласыңыз. Демонстрациялық сайтқа жеке құжат жібермеңіз.',
 
         projectsKicker: 'ИДЕЯЛАР · ЖҮЗЕГЕ АСЫРУ',
 
@@ -750,7 +680,7 @@ const T = {
 
         newsCard1: 'Студенттерге мүмкіндіктер',
 
-        newsText1: 'Гранттар, конкурстар, кездесулер және білім беру бағдарламалары.',
+        newsText1: 'Конкурстар, кездесулер және білім беру бағдарламалары.',
 
         newsCard2: 'Жоба оқиғалары',
 
@@ -766,7 +696,7 @@ const T = {
 
         contactShort: 'Байланыс',
 
-        contactLead: 'Грант, жоба немесе серіктестік туралы сұрағыңыз бар ма? Қорға жазыңыз.',
+        contactLead: 'Жоба немесе серіктестік туралы сұрағыңыз бар ма? Қорға жазыңыз.',
 
         contactEyebrow: 'ИДЕЯҢЫЗДЫ ТАЛҚЫЛАЙЫҚ',
 
@@ -798,9 +728,9 @@ const T = {
 
         storyTitle: 'Жаңа мүмкіндіктер ашатын орта.',
 
-        storyText: 'Грант — тек қолдау емес. Бұл оқу, тәжірибе және батыл қадамдарға арналған мүмкіндік.',
+        storyText: 'Қолдау — бұл оқу, тәжірибе және батыл қадамдарға арналған мүмкіндік.',
 
-        storyLink: 'Грант жолын қарау',
+        storyLink: 'Толығырақ',
 
         forumsEyebrow: 'ПІКІР АЛМАСУ АЛАҢЫ',
 
@@ -824,7 +754,7 @@ const T = {
 
         forumsText1: 'Оқу бағдарламаларын өндіріс пен бизнестің нақты міндеттерімен байланыстыру.',
 
-        forumsTopic2: 'Гранттар мен жаңа мүмкіндіктер',
+        forumsTopic2: 'Жаңа мүмкіндіктер',
 
         forumsText2: 'Студенттерге білім беру қолдауын түсінікті әрі қолжетімді ету.',
 
@@ -850,7 +780,7 @@ const T = {
 
         partnersStatement: 'Серіктестік ортақ мақсаттан басталады.',
 
-        partnersBody: 'Білім беру ұйымдарымен, компаниялармен, сарапшылармен және грант берушілермен ынтымақтастыққа ашықпыз. Серіктестер тізімі келісілгеннен кейін жарияланады.',
+        partnersBody: 'Білім беру ұйымдарымен, компаниялармен және сарапшылармен ынтымақтастыққа ашықпыз. Серіктестер тізімі келісілгеннен кейін жарияланады.',
 
         partnerType1: 'Білім беру',
 
@@ -866,7 +796,7 @@ const T = {
 
         partnerType4: 'Қолдау',
 
-        partnerType4Text: 'Грант берушілер · қорлар · бастамалар',
+        partnerType4Text: 'Қорлар · бастамалар · жобалар',
 
         partnerInviteLabel: 'СӨЙЛЕСУГЕ ДАЙЫНБЫЗ',
 
@@ -875,14 +805,6 @@ const T = {
         partnerInviteText: 'Тәжірибеңіз немесе бастамаңыз туралы айтыңыз. Ынтымақтастық жолдарын бірге талқылайық.',
 
         partnerInviteCta: 'Ынтымақтастықты талқылау',
-
-        grantNoteTitle: 'Алдымен — расталған ақпарат',
-
-        grantNoteText: 'Грант хабарландырулары шарттар мен мерзімдер расталғаннан кейін жарияланады.',
-
-        grantCalloutLabel: 'МАҢЫЗДЫ',
-
-        grantCallout: 'Тек конкурстың ресми талаптарына сүйеніңіз.',
 
         aboutPrincipleTag: 'БІЗДІҢ ТӘСІЛ',
 
@@ -950,11 +872,11 @@ const T = {
 
         nav0: 'About',
 
-        nav1: 'Student grants',
-
         nav2: 'Projects',
 
         nav3: 'Forums',
+
+        navEvents: 'Events',
 
         nav4: 'Cooperation',
 
@@ -982,8 +904,6 @@ const T = {
 
         footerAbout: 'Investing in knowledge, infrastructure and human potential.',
 
-        footerGrants: 'Opportunities for students ',
-
         footerNav: 'EXPLORE',
 
         footerContacts: 'CONTACT',
@@ -996,18 +916,16 @@ const T = {
 
         org: 'CORPORATE FUND FOR THE DEVELOPMENT OF THE REGIONAL EDUCATION AND INDUSTRY CLUSTER OF INNOVATIVE TECHNOLOGIES',
 
-        rights: '© 2025 Corporate Fund for the Development of the Regional Education and Industry Cluster',
-
         legal: 'Demonstration website · details to be confirmed',
 
         homeKicker: 'TALENT DESERVES A CHANCE',
 
         homeTitle: 'Your education.<br>Your starting point.',
 
-        homeLead: 'We open pathways to grants and hands-on learning for students, and ways to invest in the region’s future for partners.',
+        homeLead: 'We open pathways to hands-on learning for students, and ways to invest in the region’s future for partners.',
         homeSlogan: 'Advancing our region through knowledge, technology and partnership.',
 
-        studentCta: 'Explore grant opportunities',
+        studentCta: 'Explore opportunities',
 
         partnerCta: 'Become a partner',
 
@@ -1019,9 +937,9 @@ const T = {
 
         studentTitle: 'Learn. Explore.<br>Get support.',
 
-        studentText: 'Grant opportunities, clear requirements and application steps, all in one place.',
+        studentText: 'Useful opportunities, clear requirements and steps to take part, all in one place.',
 
-        studentLink: 'Explore grants',
+        studentLink: 'Learn more',
 
         investorTitle: 'Invest in<br>regional potential.',
 
@@ -1045,7 +963,7 @@ const T = {
 
         pillarsLead: 'From first learning opportunities to projects that shape the regional economy.',
 
-        area0: 'Student grants and growth',
+        area0: 'Student growth',
 
         area1: 'Modern learning environments',
 
@@ -1073,7 +991,7 @@ const T = {
 
         demoLabel: 'DEMO CONTENT',
 
-        news0: 'How to prepare a grant application',
+        news0: 'How to prepare for a programme',
 
         news1: 'Why education needs industry partnerships',
 
@@ -1106,32 +1024,6 @@ const T = {
         aboutCard3: 'Our tasks',
 
         aboutText3: 'Develop educational infrastructure, support students and connect education with industry.',
-
-        grantsKicker: 'FOR STUDENTS · OPPORTUNITY',
-
-        grantsTitle: 'Student grants',
-
-        grantsShort: 'Grants',
-
-        grantsLead: 'Support for people ready to learn, build skills and contribute to their region.',
-
-        grantsEyebrow: 'YOUR NEXT STEP',
-
-        grantsStatement: 'Your idea can be the start of something bigger.',
-
-        grantsBody: 'Current calls have not yet been provided. Official eligibility, dates and award details will be published after confirmation.',
-
-        grantsCard1: 'Find a programme',
-
-        grantsText1: 'Review official eligibility, supported subjects and application dates.',
-
-        grantsCard2: 'Prepare your application',
-
-        grantsText2: 'Set out your learning goal, gather required materials and review your application.',
-
-        grantsCard3: 'Ask for details',
-
-        grantsText3: 'Contact the fund team. Do not submit personal documents through this demo site.',
 
         projectsKicker: 'IDEAS · IN ACTION',
 
@@ -1202,7 +1094,7 @@ const T = {
 
         newsCard1: 'Student opportunities',
 
-        newsText1: 'Grant calls, competitions, meetings and learning programmes.',
+        newsText1: 'Competitions, meetings and learning programmes.',
 
         newsCard2: 'Project stories',
 
@@ -1218,7 +1110,7 @@ const T = {
 
         contactShort: 'Contact',
 
-        contactLead: 'Questions about a grant, project or partnership? Reach out to the fund.',
+        contactLead: 'Questions about a project or partnership? Reach out to the fund.',
 
         contactEyebrow: 'LET’S DISCUSS YOUR IDEA',
 
@@ -1226,7 +1118,7 @@ const T = {
 
         contactBody: 'Contact details are being confirmed. Replace the demo information with official channels before publishing.',
 
-        contactCard1: 'For students',
+        contactCard1: 'For cluster members',
 
         contactText1: 'Ask about upcoming support programmes and application requirements.',
 
@@ -1250,9 +1142,9 @@ const T = {
 
         storyTitle: 'A place to try something bigger.',
 
-        storyText: 'A grant is more than support. It creates room to learn, practice and take a bold first step.',
+        storyText: 'Support creates room to learn, practice and take a bold first step.',
 
-        storyLink: 'Explore the grant pathway',
+        storyLink: 'Learn more',
 
         forumsEyebrow: 'A PLACE FOR DIALOGUE',
 
@@ -1276,7 +1168,7 @@ const T = {
 
         forumsText1: 'Connecting learning programmes with real needs in industry and business.',
 
-        forumsTopic2: 'Grants and new opportunities',
+        forumsTopic2: 'New opportunities',
 
         forumsText2: 'Making education support clear and accessible to students.',
 
@@ -1302,7 +1194,7 @@ const T = {
 
         partnersStatement: 'Every partnership starts with a shared purpose.',
 
-        partnersBody: 'We welcome collaboration with education providers, companies, experts and grant makers. Partner names will be published once confirmed.',
+        partnersBody: 'We welcome collaboration with education providers, companies and experts. Partner names will be published once confirmed.',
 
         partnerType1: 'Education',
 
@@ -1318,7 +1210,7 @@ const T = {
 
         partnerType4: 'Support',
 
-        partnerType4Text: 'Grant makers · foundations · initiatives',
+        partnerType4Text: 'Foundations · initiatives · projects',
 
         partnerInviteLabel: 'OPEN TO CONVERSATION',
 
@@ -1327,14 +1219,6 @@ const T = {
         partnerInviteText: 'Tell us about your expertise or initiative. We can explore a suitable way to collaborate.',
 
         partnerInviteCta: 'Discuss a partnership',
-
-        grantNoteTitle: 'Verified information comes first',
-
-        grantNoteText: 'Grant announcements will be posted once eligibility and dates are confirmed.',
-
-        grantCalloutLabel: 'PLEASE NOTE',
-
-        grantCallout: 'Always follow the official terms of each call.',
 
         aboutPrincipleTag: 'OUR APPROACH',
 
@@ -1358,8 +1242,6 @@ const T = {
 
 };
 
-
-
 function readPreference(key, fallback) {
 
     try {
@@ -1374,8 +1256,6 @@ function readPreference(key, fallback) {
 
 }
 
-
-
 function savePreference(key, value) {
 
     try {
@@ -1389,8 +1269,6 @@ function savePreference(key, value) {
     }
 
 }
-
-
 
 function applyLanguage(language, syncServer = false) {
 
@@ -1449,8 +1327,6 @@ function applyLanguage(language, syncServer = false) {
 
 }
 
-
-
 function startGallery() {
 
     const slides = Array.from(document.querySelectorAll('.hero-slide'));
@@ -1476,8 +1352,6 @@ function startGallery() {
     };
 
     let currentSlide = 0;
-
-
 
     function showSlide(index) {
 
@@ -1514,8 +1388,6 @@ function startGallery() {
     window.setInterval(() => showSlide((currentSlide + 1) % slides.length), 6500);
 
 }
-
-
 
 function initializePageControls() {
 
