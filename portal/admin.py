@@ -1,7 +1,35 @@
 from django.contrib import admin
-from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile,EventFile,NewsFile
+from portal.models import News,Document,Partner,Project,Event,SiteSettings,Trustee,ProjectFile,EventFile,NewsFile,Forum,ForumFile,Course,CourseFile
 from django.conf import settings
-from portal.services import generate_pdf_preview,replace_pdf_preview
+from portal.services import replace_pdf_preview
+
+
+class ForumFileInline(admin.TabularInline):
+    model = ForumFile
+
+
+class ForumAdmin(admin.ModelAdmin):
+    list_display = ("id", "title", "location", "created_at", "is_published")
+    search_fields = ("title", "short_description", "content")
+    list_filter = ("is_published", "created_at", "forum_date")
+    list_display_links = ("id", "title", "location", "created_at", "is_published")
+    inlines = [ForumFileInline]
+
+admin.site.register(Forum,ForumAdmin)
+
+
+class CourseFileInline(admin.TabularInline):
+    model = CourseFile
+
+
+class CourseAdmin(admin.ModelAdmin):
+    list_display = ("id", "title", "created_at", "is_published")
+    search_fields = ("title","short_description", "content")
+    list_filter = ("is_published", "created_at")
+    list_display_links = ("id", "title", "created_at", "is_published")
+    inlines = [CourseFileInline]
+
+admin.site.register(Course,CourseAdmin)
 
 
 class NewsFileInline(admin.TabularInline):

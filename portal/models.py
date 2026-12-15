@@ -92,6 +92,41 @@ class Event(models.Model):
         verbose_name = "Мероприятие"
         verbose_name_plural = "Мероприятия"
 
+
+class Course(models.Model):
+    title = models.CharField(verbose_name="Название", max_length=200)
+    short_description  = models.CharField(verbose_name="Краткое описание", max_length=300)
+    content = models.TextField(verbose_name="Содержание")
+    image = models.ImageField(verbose_name="Изображение", upload_to="courses/", blank=True)
+    created_at = models.DateTimeField(verbose_name="Дата создания", auto_now_add=True)
+    is_published = models.BooleanField(verbose_name="Опубликовано", default=False)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = "Курс"
+        verbose_name_plural = "Курсы"
+
+
+class Forum(models.Model):
+    title = models.CharField(verbose_name="Название", max_length=200)
+    short_description  = models.CharField(verbose_name="Краткое описание", max_length=300)
+    content = models.TextField(verbose_name="Содержание")
+    image = models.ImageField(verbose_name="Изображение", upload_to="forums/", blank=True)
+    location = models.CharField(verbose_name="Место проведения", max_length=200)
+    forum_date = models.DateField(verbose_name="Дата проведения форума")
+    created_at = models.DateTimeField(verbose_name="Дата создания", auto_now_add=True)
+    is_published = models.BooleanField(verbose_name="Опубликовано", default=False)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = "Форум"
+        verbose_name_plural = "Форумы"
+
+
 class SiteSettings(models.Model):
     id = models.PositiveIntegerField(verbose_name="Идентификатор", primary_key=True, default=1, editable=False)
     phone = models.CharField(verbose_name="Телефон", max_length=30)
@@ -162,3 +197,20 @@ class NewsFile(BaseFile):
         verbose_name = "Файл новости"
         verbose_name_plural = "Файлы новостей"
 
+
+class CourseFile(BaseFile):
+    course = models.ForeignKey(Course, verbose_name="Курсы", on_delete=models.CASCADE, related_name="files")
+    file = models.FileField(verbose_name="Файл", upload_to="course_files/", storage=private_storage)
+
+    class Meta:
+        verbose_name = "Файл курса"
+        verbose_name_plural = "Файлы курсов"
+
+
+class ForumFile(BaseFile):
+    forum = models.ForeignKey(Forum, verbose_name="Форумы", on_delete=models.CASCADE, related_name="files")
+    file = models.FileField(verbose_name="Файл", upload_to="forum_files/", storage=private_storage)
+
+    class Meta:
+        verbose_name = "Файл форума"
+        verbose_name_plural = "Файлы форумов"
