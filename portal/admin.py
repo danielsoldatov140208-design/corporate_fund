@@ -61,7 +61,7 @@ class CourseAdmin(BaseAttachmentAdmin):
     list_display_links = ("id", "title", "created_at", "is_published")
     inlines = [CourseFileInline]
 
-    preview_folder = "corse_files"
+    preview_folder = "course_files"
 
 admin.site.register(Course,CourseAdmin)
 
@@ -92,7 +92,7 @@ class DocumentAdmin(admin.ModelAdmin):
         super().save_model(request, obj, form, change)
 
         if obj.file.name.lower().endswith(".pdf") and "file" in form.changed_data:
-            output_dir = settings.PREVIEW_ROOT / "documents_files" / str(obj.id)
+            output_dir = settings.PREVIEW_ROOT / "documents" / str(obj.id)
             replace_pdf_preview(obj.file.path, output_dir)
 
 admin.site.register(Document,DocumentAdmin)

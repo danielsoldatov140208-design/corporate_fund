@@ -127,6 +127,21 @@ class Forum(models.Model):
         verbose_name_plural = "Форумы"
 
 
+class Trustee(models.Model):
+    name = models.CharField(verbose_name="Имя", max_length=100)
+    job_title = models.CharField(verbose_name="Должность", max_length=100)
+    image = models.ImageField(verbose_name="Фотография", upload_to="photos_trustees/")
+    is_published = models.BooleanField(verbose_name="Опубликовано", default=False)
+    priority = models.PositiveIntegerField(verbose_name="Приоритет", default=1)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "Попечитель"
+        verbose_name_plural = "Попечители"
+
+
 class SiteSettings(models.Model):
     id = models.PositiveIntegerField(verbose_name="Идентификатор", primary_key=True, default=1, editable=False)
     phone = models.CharField(verbose_name="Телефон", max_length=30)
@@ -145,20 +160,6 @@ class SiteSettings(models.Model):
         verbose_name = "Настройки сайта"
         verbose_name_plural = "Настройки сайта"
 
-
-class Trustee(models.Model):
-    name = models.CharField(verbose_name="Имя", max_length=100)
-    job_title = models.CharField(verbose_name="Должность", max_length=100)
-    image = models.ImageField(verbose_name="Фотография", upload_to="photos_trustees/")
-    is_published = models.BooleanField(verbose_name="Опубликовано", default=False)
-    priority = models.PositiveIntegerField(verbose_name="Приоритет", default=1)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = "Попечитель"
-        verbose_name_plural = "Попечители"
 
 class BaseFile(models.Model):
     title = models.CharField(verbose_name="Название", max_length=200)

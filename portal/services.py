@@ -1,6 +1,7 @@
 import pymupdf
 from pathlib import Path
 import shutil
+from django.conf import settings
 
 def generate_pdf_preview(pdf_path, output_dir):
     folder = Path(output_dir)
@@ -36,3 +37,10 @@ def count_pages(folder_path):
             if item.is_file() and item.suffix == ".png":
                 count +=1
     return count
+
+
+def prepare_attachments(attachments, preview_folder):
+    for attachment in attachments:
+        folder_path = settings.PREVIEW_ROOT / preview_folder / str(attachment.id)
+        attachment.page_count = count_pages(folder_path)
+    return attachments
