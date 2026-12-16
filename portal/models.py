@@ -6,10 +6,10 @@ class News(models.Model):
     title = models.CharField(verbose_name="Название", max_length=200)
     content = models.TextField(verbose_name="Содержание")
     created_at = models.DateTimeField(verbose_name="Дата создания", auto_now_add=True)
-    is_published = models.BooleanField(verbose_name="Опубликовано", default=False) 
     short_description = models.CharField(verbose_name="Краткое описание", max_length=300)
     image = models.ImageField(verbose_name="Изображение", upload_to="news/", blank=True)
-
+    is_published = models.BooleanField(verbose_name="Опубликовано", default=False)
+    
     def __str__(self):
         return self.title
 

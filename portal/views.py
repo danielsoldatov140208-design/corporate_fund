@@ -94,7 +94,7 @@ def activity(request):
 def documents(request):
     documents = Document.objects.filter(is_published=True).order_by("-created_at")
     for doc in documents:
-        folder_path = settings.PREVIEW_ROOT / str(doc.id)
+        folder_path = settings.PREVIEW_ROOT / "documents" / str(doc.id)
         doc.page_count = services.count_pages(folder_path)
     return page(request, 'documents',{"documents":documents})
 
@@ -129,7 +129,7 @@ def project_detail(request, pk):
 
 def document_preview(request, pk, page_number):
     get_object_or_404(Document, pk=pk, is_published=True)
-    path = settings.PREVIEW_ROOT / str(pk) / f"page{page_number}.png"
+    path = settings.PREVIEW_ROOT / "documents" / str(pk) / f"page{page_number}.png"
     if not path.is_file():
         raise Http404("Страница не найдена")
     response = FileResponse(open(path, "rb"), content_type="image/png")
@@ -140,7 +140,7 @@ def document_preview(request, pk, page_number):
 
 def document_view(request, pk):
     document = get_object_or_404(Document, pk=pk, is_published=True)
-    page_count = services.count_pages(settings.PREVIEW_ROOT / str(document.id))
+    page_count = services.count_pages(settings.PREVIEW_ROOT / "documents" / str(document.id))
     if not page_count:
         raise Http404("Предпросмотр документа недоступен")
     return render(request, "document_view.html", {

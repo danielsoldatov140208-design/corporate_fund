@@ -1,8 +1,6 @@
 import pymupdf
 from pathlib import Path
-from django.conf import settings
 import shutil
-import pymupdf
 
 def generate_pdf_preview(pdf_path, output_dir):
     folder = Path(output_dir)
